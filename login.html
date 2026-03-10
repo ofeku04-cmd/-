@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>כניסה לספרייה | חטוב לנצח – אופק אוריאל</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1628;--blue-deep:#0d2244;--blue-accent:#1e5cba;--blue-bright:#2d7cf6;--blue-glow:#4a9eff;--white:#ffffff;--gold:#f0c050;--text-muted:#8aadcc;--red:#ff4d6a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Heebo',sans-serif;background:var(--navy);color:var(--white);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 20% 10%,rgba(29,92,186,.25) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 80% 80%,rgba(13,34,68,.8) 0%,transparent 60%);pointer-events:none;z-index:0}
+.wrap{max-width:460px;width:100%;position:relative;z-index:1;text-align:center}
+.lock-icon{width:80px;height:80px;background:linear-gradient(135deg,var(--blue-accent),var(--blue-bright));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 28px;font-size:2.2rem;box-shadow:0 12px 40px rgba(45,124,246,.4);animation:popIn .6s cubic-bezier(.175,.885,.32,1.275) both}
+.brand-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue-glow);background:rgba(45,124,246,.12);border:1px solid rgba(45,124,246,.3);border-radius:50px;padding:5px 16px;margin-bottom:20px}
+h1{font-family:'Rubik',sans-serif;font-size:clamp(1.8rem,5vw,2.6rem);font-weight:900;line-height:1.15;margin-bottom:10px}
+h1 .highlight{background:linear-gradient(135deg,var(--blue-bright),var(--blue-glow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.subtitle{font-size:.95rem;color:var(--text-muted);margin-bottom:36px;line-height:1.6}
+
+.login-card{background:rgba(13,34,68,.85);backdrop-filter:blur(20px);border:1.5px solid rgba(45,124,246,.4);border-radius:24px;padding:36px 32px;margin-bottom:24px;box-shadow:0 20px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06);position:relative;overflow:hidden;animation:fadeUp .7s ease .2s both;text-align:right}
+.login-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue-accent),var(--blue-bright),var(--blue-glow))}
+
+.field-label{font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue-glow);margin-bottom:8px;display:block}
+.input-wrap{position:relative;margin-bottom:20px}
+.login-input{width:100%;padding:14px 18px;background:rgba(10,22,40,.8);border:1.5px solid rgba(45,124,246,.2);border-radius:14px;color:var(--white);font-family:'Rubik',sans-serif;font-size:1rem;direction:ltr;text-align:left;transition:all .2s}
+.login-input::placeholder{color:rgba(138,173,204,.4);direction:rtl;text-align:right}
+.login-input:focus{outline:none;border-color:var(--blue-bright);box-shadow:0 0 0 3px rgba(45,124,246,.15);background:rgba(10,22,40,.95)}
+.show-pass{position:absolute;left:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:.9rem;padding:4px;transition:color .2s}
+.show-pass:hover{color:var(--blue-glow)}
+
+.login-btn{display:block;width:100%;padding:17px;background:linear-gradient(135deg,var(--blue-accent),var(--blue-bright));border:none;border-radius:14px;color:white;font-family:'Rubik',sans-serif;font-size:1.1rem;font-weight:700;cursor:pointer;transition:all .25s;letter-spacing:.5px;box-shadow:0 12px 36px rgba(45,124,246,.35);position:relative;overflow:hidden;margin-top:4px}
+.login-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transition:left .5s}
+.login-btn:hover{transform:translateY(-2px);box-shadow:0 18px 48px rgba(45,124,246,.5)}
+.login-btn:hover::before{left:100%}
+.login-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+.error-msg{display:none;background:rgba(255,77,106,.08);border:1px solid rgba(255,77,106,.3);border-radius:12px;padding:12px 16px;color:var(--red);font-size:.85rem;font-weight:600;margin-bottom:16px;text-align:center;animation:shake .4s ease}
+.error-msg.show{display:block}
+
+.divider{display:flex;align-items:center;gap:12px;margin:24px 0;color:rgba(138,173,204,.3);font-size:.8rem}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(45,124,246,.15)}
+
+.wa-btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;background:linear-gradient(135deg,#25d366,#1ead54);border-radius:12px;color:white;text-decoration:none;font-family:'Rubik',sans-serif;font-weight:700;font-size:.95rem;box-shadow:0 8px 24px rgba(37,211,102,.3);transition:all .25s;width:100%;justify-content:center}
+.wa-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(37,211,102,.45)}
+
+.footer{margin-top:32px;color:rgba(138,173,204,.35);font-size:.75rem}
+
+/* Success state */
+.success-overlay{display:none;position:fixed;inset:0;background:var(--navy);z-index:100;align-items:center;justify-content:center;flex-direction:column;gap:20px}
+.success-overlay.show{display:flex}
+.success-check{width:90px;height:90px;background:linear-gradient(135deg,#1a9e4a,#25d366);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;box-shadow:0 12px 40px rgba(37,211,102,.5);animation:popIn .6s cubic-bezier(.175,.885,.32,1.275) both}
+.success-text{font-family:'Rubik',sans-serif;font-size:1.4rem;font-weight:700;animation:fadeUp .5s ease .3s both}
+
+@keyframes popIn{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+</style>
+</head>
+<body>
+
+<!-- Success overlay -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-check">✓</div>
+  <div class="success-text">ברוך הבא! מעביר אותך...</div>
+</div>
+
+<div class="wrap">
+  <div class="lock-icon">🔐</div>
+  <div class="brand-tag">אופק אוריאל • חטוב לנצח</div>
+  <h1>כניסה ל<span class="highlight">ספרייה</span></h1>
+  <p class="subtitle">הזן את פרטי הגישה שקיבלת לאחר הרכישה</p>
+
+  <div class="login-card">
+    <div class="error-msg" id="errorMsg">❌ הסיסמה שגויה — נסה שוב</div>
+
+    <label class="field-label" for="passwordInput">סיסמה</label>
+    <div class="input-wrap">
+      <input class="login-input" id="passwordInput" type="password" placeholder="הכנס סיסמה" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()" />
+      <button class="show-pass" onclick="togglePass()" id="showPassBtn" title="הצג סיסמה">👁</button>
+    </div>
+
+    <button class="login-btn" id="loginBtn" onclick="doLogin()">
+      🔓 כניסה לספרייה
+    </button>
+
+    <div class="divider">לא קנית עדיין?</div>
+
+    <a href="sales-page.html" style="display:block;width:100%;padding:14px;background:rgba(45,124,246,.1);border:1.5px solid rgba(45,124,246,.3);border-radius:14px;color:var(--blue-glow);font-family:'Rubik',sans-serif;font-weight:700;font-size:.95rem;text-decoration:none;transition:all .2s;text-align:center" onmouseover="this.style.background='rgba(45,124,246,.2)'" onmouseout="this.style.background='rgba(45,124,246,.1)'">
+      ⚡ רכישת ספריית התרגילים — 99 ₪
+    </a>
+  </div>
+
+  <a href="https://wa.me/972544274370" target="_blank" class="wa-btn">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    שאלות? דבר עם אופק
+  </a>
+
+  <div class="footer">© 2025 אופק אוריאל • חטוב לנצח | כל הזכויות שמורות</div>
+</div>
+
+<script>
+// The correct password — same as exercise-tutorials.html
+const CORRECT_PASSWORD = 'chatov2025';
+const LIBRARY_URL = 'https://comforting-salamander-e38b41.netlify.app/exercise-tutorials.html';
+
+let attempts = 0;
+
+function doLogin() {
+  const input = document.getElementById('passwordInput').value.trim();
+  const errEl = document.getElementById('errorMsg');
+  const btn = document.getElementById('loginBtn');
+
+  if (!input) return;
+
+  if (input === CORRECT_PASSWORD) {
+    errEl.classList.remove('show');
+    btn.disabled = true;
+    btn.textContent = '✓ סיסמה נכונה...';
+    document.getElementById('successOverlay').classList.add('show');
+    setTimeout(() => window.location.href = LIBRARY_URL, 1500);
+  } else {
+    attempts++;
+    errEl.classList.remove('show');
+    void errEl.offsetWidth; // force reflow for animation replay
+    errEl.classList.add('show');
+    if (attempts >= 3) {
+      errEl.textContent = '❌ סיסמה שגויה — פנה לאופק בוואטסאפ לעזרה';
+    } else {
+      errEl.textContent = '❌ הסיסמה שגויה — נסה שוב';
+    }
+    document.getElementById('passwordInput').value = '';
+    document.getElementById('passwordInput').focus();
+  }
+}
+
+function togglePass() {
+  const inp = document.getElementById('passwordInput');
+  const btn = document.getElementById('showPassBtn');
+  if (inp.type === 'password') {
+    inp.type = 'text'; btn.textContent = '🙈';
+  } else {
+    inp.type = 'password'; btn.textContent = '👁';
+  }
+}
+</script>
+</body>
+</html>

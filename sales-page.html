@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ספריית תרגילים — סרטוני הדרכה | אופק אוריאל</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1628;--blue-deep:#0d2244;--blue-mid:#1a3a6e;--blue-accent:#1e5cba;--blue-bright:#2d7cf6;--blue-glow:#4a9eff;--white:#ffffff;--gold:#f0c050;--text-muted:#8aadcc;--font-size-base:16px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;font-size:var(--font-size-base)}
+body{font-family:'Heebo',sans-serif;background:var(--navy);color:var(--white);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 20% 10%,rgba(29,92,186,.25) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 80% 80%,rgba(13,34,68,.8) 0%,transparent 60%),radial-gradient(ellipse 40% 40% at 50% 50%,rgba(26,58,110,.15) 0%,transparent 70%);pointer-events:none;z-index:0}
+.container{max-width:680px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+.hero{text-align:center;padding:64px 20px 48px;animation:fadeDown .6s ease both}
+.brand-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue-glow);background:rgba(45,124,246,.12);border:1px solid rgba(45,124,246,.3);border-radius:50px;padding:6px 18px;margin-bottom:28px}
+.hero h1{font-family:'Rubik',sans-serif;font-size:clamp(2.4rem,7vw,3.8rem);font-weight:900;line-height:1.1;margin-bottom:20px}
+.hero h1 .highlight{background:linear-gradient(135deg,var(--blue-bright),var(--blue-glow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1.1rem;color:var(--text-muted);line-height:1.7;max-width:500px;margin:0 auto 36px}
+.section-block{background:rgba(13,34,68,.7);backdrop-filter:blur(20px);border:1px solid rgba(45,124,246,.2);border-radius:24px;padding:36px 32px;margin-bottom:24px;box-shadow:0 16px 60px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.05);animation:fadeUp .8s ease both}
+.section-label{font-size:.72rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--blue-glow);margin-bottom:20px}
+.section-block h2{font-family:'Rubik',sans-serif;font-size:1.4rem;font-weight:900;margin-bottom:20px;line-height:1.3}
+.muscle-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}
+.muscle-item{display:flex;align-items:center;gap:12px;background:rgba(10,22,40,.6);border:1px solid rgba(45,124,246,.15);border-radius:12px;padding:12px 14px}
+.muscle-icon{font-size:1.3rem;width:36px;height:36px;background:rgba(45,124,246,.12);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.muscle-text strong{display:block;font-size:.9rem;font-weight:700;color:var(--white);font-family:'Rubik',sans-serif}
+.muscle-text span{font-size:.75rem;color:var(--text-muted)}
+.benefits-list{display:flex;flex-direction:column;gap:14px}
+.benefit-item{display:flex;align-items:flex-start;gap:14px}
+.benefit-check{width:24px;height:24px;background:rgba(45,124,246,.2);border:1px solid rgba(45,124,246,.4);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--blue-glow);flex-shrink:0;margin-top:1px}
+.benefit-text strong{display:block;font-size:.95rem;font-weight:700;margin-bottom:2px}
+.benefit-text span{font-size:.84rem;color:var(--text-muted);line-height:1.5}
+.pricing-card{background:rgba(13,34,68,.85);backdrop-filter:blur(20px);border:1.5px solid rgba(45,124,246,.4);border-radius:24px;padding:40px 32px;margin-bottom:24px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07);animation:fadeUp .8s ease .3s both;position:relative;overflow:hidden}
+.pricing-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue-accent),var(--blue-bright),var(--blue-glow))}
+.price-label{font-size:.72rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--blue-glow);margin-bottom:16px}
+.price-original{font-size:.95rem;color:#8aadcc;text-decoration:line-through;margin-bottom:4px}
+.price-main{font-family:'Rubik',sans-serif;font-size:4.5rem;font-weight:900;line-height:1;margin-bottom:6px;background:linear-gradient(135deg,var(--white),var(--blue-glow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.price-currency{font-size:2rem;vertical-align:top;margin-top:12px;display:inline-block}
+.price-note{font-size:.85rem;color:var(--text-muted);margin-bottom:28px}
+.price-includes{display:flex;flex-direction:column;gap:10px;margin-bottom:32px;text-align:right}
+.price-include-row{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--text-muted)}
+.price-include-row span.dot{width:6px;height:6px;border-radius:50%;background:var(--blue-glow);flex-shrink:0}
+.price-include-row strong{color:var(--white)}
+.buy-btn{display:block;width:100%;padding:18px;background:linear-gradient(135deg,var(--blue-accent),var(--blue-bright));border:none;border-radius:14px;color:white;font-family:'Rubik',sans-serif;font-size:1.15rem;font-weight:700;cursor:pointer;text-decoration:none;transition:all .25s;position:relative;overflow:hidden;letter-spacing:.5px;box-shadow:0 12px 40px rgba(45,124,246,.35);margin-bottom:14px}
+.buy-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transition:left .5s}
+.buy-btn:hover{transform:translateY(-2px);box-shadow:0 18px 50px rgba(45,124,246,.5)}.buy-btn:hover::before{left:100%}
+.secure-note{font-size:.78rem;color:rgba(138,173,204,.5);display:flex;align-items:center;justify-content:center;gap:6px}
+.about-card{display:flex;align-items:center;gap:20px;background:rgba(13,34,68,.7);backdrop-filter:blur(20px);border:1px solid rgba(45,124,246,.2);border-radius:20px;padding:28px;margin-bottom:24px;box-shadow:0 16px 60px rgba(0,0,0,.3);animation:fadeUp .8s ease .4s both}
+.about-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--blue-accent),var(--blue-bright));display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;box-shadow:0 8px 24px rgba(45,124,246,.3)}
+.about-text h3{font-family:'Rubik',sans-serif;font-size:1rem;font-weight:700;margin-bottom:4px}
+.about-text p{font-size:.84rem;color:var(--text-muted);line-height:1.55}
+.faq-item{border-bottom:1px solid rgba(45,124,246,.12);padding:18px 0;cursor:pointer}
+.faq-item:last-child{border-bottom:none}
+.faq-q{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.95rem;gap:12px}
+.faq-arrow{color:var(--blue-glow);font-size:.8rem;transition:transform .25s;flex-shrink:0}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+.faq-a{display:none;font-size:.88rem;color:var(--text-muted);line-height:1.65;margin-top:10px}
+.faq-item.open .faq-a{display:block}
+.footer{text-align:center;padding:24px 20px;color:rgba(138,173,204,.4);font-size:.78rem;position:relative;z-index:1}
+.accessibility-btn{position:fixed;bottom:24px;left:24px;width:54px;height:54px;background:linear-gradient(135deg,var(--blue-accent),var(--blue-bright));border:none;border-radius:50%;color:white;font-size:1.5rem;cursor:pointer;z-index:999;box-shadow:0 8px 28px rgba(45,124,246,.45);display:flex;align-items:center;justify-content:center;transition:all .25s}
+.accessibility-btn:hover{transform:scale(1.1);box-shadow:0 12px 36px rgba(45,124,246,.6)}
+.accessibility-panel{display:none;position:fixed;bottom:90px;left:24px;background:rgba(13,34,68,.97);border:1px solid rgba(45,124,246,.35);border-radius:18px;padding:20px;z-index:998;min-width:220px;box-shadow:0 16px 48px rgba(0,0,0,.5);backdrop-filter:blur(20px)}
+.accessibility-panel.open{display:block}
+.acc-title{font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue-glow);margin-bottom:14px}
+.acc-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:.88rem;color:var(--text-muted)}
+.acc-row:last-child{margin-bottom:0}
+.acc-controls{display:flex;align-items:center;gap:8px}
+.acc-btn{width:30px;height:30px;background:rgba(45,124,246,.15);border:1px solid rgba(45,124,246,.3);border-radius:8px;color:var(--white);font-size:.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.acc-btn:hover{background:rgba(45,124,246,.3)}
+.acc-val{font-family:'Rubik',sans-serif;font-weight:700;color:var(--white);min-width:30px;text-align:center;font-size:.85rem}
+.acc-toggle{width:40px;height:22px;background:rgba(45,124,246,.2);border:1px solid rgba(45,124,246,.35);border-radius:20px;cursor:pointer;position:relative;transition:background .2s}
+.acc-toggle.on{background:rgba(45,124,246,.6)}
+.acc-toggle::after{content:'';position:absolute;width:16px;height:16px;background:white;border-radius:50%;top:2px;right:2px;transition:right .2s}
+.acc-toggle.on::after{right:calc(100% - 18px)}
+body.high-contrast{filter:contrast(1.4)}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:480px){.section-block,.pricing-card{padding:28px 20px}.muscle-list{grid-template-columns:1fr}.about-card{flex-direction:column;text-align:center}.price-main{font-size:3.6rem}}
+</style>
+</head>
+<body>
+
+<button class="accessibility-btn" onclick="toggleAccessibility()" aria-label="נגישות">♿</button>
+<div class="accessibility-panel" id="acc-panel">
+  <div class="acc-title">⚙ נגישות</div>
+  <div class="acc-row">
+    <span>גודל טקסט</span>
+    <div class="acc-controls">
+      <button class="acc-btn" onclick="changeFontSize(-1)">−</button>
+      <span class="acc-val" id="font-size-val">16</span>
+      <button class="acc-btn" onclick="changeFontSize(1)">+</button>
+    </div>
+  </div>
+  <div class="acc-row">
+    <span>ניגודיות גבוהה</span>
+    <div class="acc-toggle" id="contrast-toggle" onclick="toggleContrast()"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="brand-tag">אופק אוריאל • חטוב לנצח</div>
+    <h1>ספריית תרגילים<br><span class="highlight">סרטוני הדרכה</span></h1>
+    <p class="hero-sub">22 סרטוני הדרכה קצרים וברורים — לכל תרגיל, לכל שריר. בצע כל תרגיל נכון מהיום הראשון.</p>
+  </div>
+
+  <div class="section-block">
+    <div class="section-label">📦 מה יש בפנים</div>
+    <h2>6 קבוצות שרירים, 22 תרגילים</h2>
+    <div class="muscle-list">
+      <div class="muscle-item"><div class="muscle-icon">🦵</div><div class="muscle-text"><strong>רגליים</strong><span>3 תרגילים</span></div></div>
+      <div class="muscle-item"><div class="muscle-icon">🔙</div><div class="muscle-text"><strong>גב</strong><span>7 תרגילים</span></div></div>
+      <div class="muscle-item"><div class="muscle-icon">💪</div><div class="muscle-text"><strong>חזה</strong><span>3 תרגילים</span></div></div>
+      <div class="muscle-item"><div class="muscle-icon">🏋️</div><div class="muscle-text"><strong>כתפיים</strong><span>5 תרגילים</span></div></div>
+      <div class="muscle-item"><div class="muscle-icon">💪</div><div class="muscle-text"><strong>יד אחורית</strong><span>4 תרגילים</span></div></div>
+      <div class="muscle-item"><div class="muscle-icon">💪</div><div class="muscle-text"><strong>יד קידמית</strong><span>4 תרגילים</span></div></div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-label">✅ למה זה שווה</div>
+    <h2>הדרך הכי קצרה ללמוד נכון</h2>
+    <div class="benefits-list">
+      <div class="benefit-item"><div class="benefit-check">✓</div><div class="benefit-text"><strong>סרטונים קצרים ולעניין</strong><span>כל סרטון מראה בדיוק איך לבצע את התרגיל — בלי בלבול, בלי הסברים מיותרים.</span></div></div>
+      <div class="benefit-item"><div class="benefit-check">✓</div><div class="benefit-text"><strong>גישה מכל מכשיר, בכל זמן</strong><span>פותח את הספרייה מהנייד ישר בחדר הכושר לפני כל תרגיל.</span></div></div>
+      <div class="benefit-item"><div class="benefit-check">✓</div><div class="benefit-text"><strong>צילמתי הכל בעצמי</strong><span>הסרטונים מצולמים על ידי אופק אוריאל — מאמן כושר אישי מוסמך.</span></div></div>
+      <div class="benefit-item"><div class="benefit-check">✓</div><div class="benefit-text"><strong>גישה לצמיתות</strong><span>שילמת פעם אחת — הספרייה שלך לתמיד. תמיד זמינה.</span></div></div>
+    </div>
+  </div>
+
+  <div class="pricing-card">
+    <div class="price-label">💳 מחיר חד פעמי</div>
+    <div class="price-original">מחיר מקורי: ₪250</div>
+    <div class="price-main"><span class="price-currency">₪</span>99</div>
+    <div class="price-note">תשלום חד פעמי • גישה לצמיתות</div>
+    <div class="price-includes">
+      <div class="price-include-row"><span class="dot"></span><span>22 סרטוני הדרכה לתרגילים</span></div>
+      <div class="price-include-row"><span class="dot"></span><span>6 קבוצות שרירים מחולקות</span></div>
+      <div class="price-include-row"><span class="dot"></span><span>גישה מכל מכשיר בכל זמן</span></div>
+      <div class="price-include-row"><span class="dot"></span><span><strong>גישה לצמיתות</strong> — בלי מנוי</span></div>
+    </div>
+    <!-- ⬇️ החלף את הקישור בקישור הסליקה מ-GROW -->
+    <a href="https://meshulam.co.il/s/f4180a91-73af-8118-0bc5-bbb58cf494ff" class="buy-btn">⚡ רכישה עכשיו — 99 ₪</a>
+    <div class="secure-note">🔒 תשלום מאובטח דרך GROW</div>
+  </div>
+
+  <div class="about-card">
+    <div class="about-avatar">🏋️</div>
+    <div class="about-text">
+      <h3>אופק אוריאל — מאמן כושר אישי</h3>
+      <p>צילמתי את כל הסרטונים בעצמי כדי שתדע בדיוק איך לבצע כל תרגיל. הספרייה הזו היא הכלי שהייתי רוצה שיהיה לי כשהתחלתי.</p>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-label">❓ שאלות נפוצות</div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">איך אני מקבל גישה אחרי הרכישה? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">מיד אחרי התשלום תקבל מייל עם הקישור לדף הסרטונים + הסיסמה לכניסה.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">לכמה זמן יש לי גישה? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">גישה לצמיתות. שילמת פעם אחת — הספרייה שלך לתמיד.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">מאיזה מכשיר אפשר לצפות? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">מכל מכשיר — נייד, טאבלט, מחשב. מומלץ לפתוח מהנייד ישר בחדר הכושר.</div>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:16px 0 48px;animation:fadeUp .8s ease .5s both">
+    <p style="color:var(--text-muted);font-size:.95rem;margin-bottom:20px">שאלות? אני כאן 👇</p>
+    <a href="https://wa.me/972544274370" target="_blank" style="display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:linear-gradient(135deg,#25d366,#1ead54);border-radius:14px;color:white;text-decoration:none;font-family:'Rubik',sans-serif;font-weight:700;font-size:1rem;box-shadow:0 8px 30px rgba(37,211,102,.3)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      שאל אותי בוואטסאפ
+    </a>
+  </div>
+
+  <div class="footer">© 2025 אופק אוריאל • חטוב לנצח | <a href="terms.html" target="_blank" style="color:rgba(138,173,204,.5);text-decoration:none;" onmouseover="this.style.color='#4a9eff'" onmouseout="this.style.color='rgba(138,173,204,.5)'">תקנון ומדיניות</a> | כל הזכויות שמורות</div>
+
+<!-- Terms Modal -->
+<div id="terms-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:9999;justify-content:center;align-items:flex-start;padding:20px;box-sizing:border-box;overflow-y:auto;">
+  <div style="background:#0d1b2e;border:1px solid rgba(74,158,255,0.2);border-radius:20px;max-width:700px;width:100%;padding:40px;position:relative;margin:auto;color:#c8d8e8;font-family:'Heebo',sans-serif;direction:rtl;">
+    <button onclick="document.getElementById('terms-modal').style.display='none'" style="position:absolute;top:16px;left:16px;background:rgba(255,255,255,0.1);border:none;color:white;width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer;">✕</button>
+    <h1 style="color:#4a9eff;margin-bottom:5px;font-size:1.6rem;">תקנון ומדיניות שימוש</h1>
+    <p style="color:#8aadc8;margin-bottom:30px;">עודכן לאחרונה: מרץ 2026</p>
+
+    <h3 style="color:#fff;">1. כללי</h3>
+    <p>ברוכים הבאים לאתר חטוב לנצח, בבעלות אופק אוריאל. השימוש באתר ורכישת המוצרים הדיגיטליים מהווים הסכמה מלאה לתנאי תקנון זה.</p>
+
+    <h3 style="color:#fff;">2. פרטי בעל העסק</h3>
+    <p><strong>אופק אוריאל</strong> — עוסק מורשה<br>מספר עוסק מורשה: 324245223<br>כתובת: משה שמיר 3<br>טלפון / וואטסאפ: <a href="https://wa.me/972544274370" style="color:#4a9eff;">054-427-4370</a></p>
+
+    <h3 style="color:#fff;">3. המוצר והשירות</h3>
+    <p>המוצר הנמכר הוא ספריית תרגילים דיגיטלית הכוללת 22 סרטוני הדרכה. הגישה היא דיגיטלית בלבד דרך קישור ייעודי המוגן בסיסמה, לצמיתות.</p>
+
+    <h3 style="color:#fff;">4. מחיר ותשלום</h3>
+    <p>מחיר המוצר הוא 99 ₪ כולל מע"מ, תשלום חד פעמי. התשלום מתבצע דרך מערכת GROW המאובטחת.</p>
+
+    <h3 style="color:#fff;">5. מדיניות ביטול</h3>
+    <p>בהתאם לתקנות הגנת הצרכן, מוצרים דיגיטליים שניתנה להם גישה מלאה אינם ניתנים לביטול לאחר שהגישה סופקה.<br>לפנייה: <a href="https://wa.me/972544274370" style="color:#4a9eff;">054-427-4370</a></p>
+
+    <h3 style="color:#fff;">6. זכויות יוצרים</h3>
+    <p>כל התכנים הם רכושו הבלעדי של אופק אוריאל. חל איסור על העתקה, הפצה או שיתוף פרטי הגישה עם אחרים.</p>
+
+    <h3 style="color:#fff;">7. הגבלת אחריות</h3>
+    <p>התכנים מיועדים למידע והדרכה בלבד. מומלץ להתייעץ עם איש מקצוע רפואי לפני תחילת פעילות גופנית.</p>
+
+    <h3 style="color:#fff;">8. פרטיות ואבטחת מידע</h3>
+    <p>פרטי הלקוח ישמשו לצורך עיבוד התשלום ושירות הלקוחות בלבד. המידע לא יועבר לצדדים שלישיים.</p>
+
+    <h3 style="color:#fff;">9. שינויים בתקנון</h3>
+    <p>העסק שומר לעצמו הזכות לעדכן תקנון זה בכל עת.</p>
+
+    <div style="text-align:center;margin-top:30px;">
+      <button onclick="document.getElementById('terms-modal').style.display='none'" style="background:linear-gradient(135deg,#2d7cf6,#1a4fa0);border:none;color:white;padding:12px 40px;border-radius:12px;font-size:1rem;font-family:'Rubik',sans-serif;font-weight:700;cursor:pointer;">סגור</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+let currentFontSize=16,highContrast=false;
+function toggleAccessibility(){document.getElementById('acc-panel').classList.toggle('open')}
+function changeFontSize(d){currentFontSize=Math.max(12,Math.min(22,currentFontSize+d));document.documentElement.style.setProperty('--font-size-base',currentFontSize+'px');document.getElementById('font-size-val').textContent=currentFontSize}
+function toggleContrast(){highContrast=!highContrast;document.body.classList.toggle('high-contrast',highContrast);document.getElementById('contrast-toggle').classList.toggle('on',highContrast)}
+function toggleFaq(el){el.classList.toggle('open')}
+</script>
+</body>
+</html>

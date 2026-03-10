@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סרטוני הדרכה | חטוב לנצח – אופק אוריאל</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --blue-deep: #0d2244;
+    --blue-mid: #1a3a6e;
+    --blue-accent: #1e5cba;
+    --blue-bright: #2d7cf6;
+    --blue-glow: #4a9eff;
+    --sky: #e8f4ff;
+    --white: #ffffff;
+    --soft-white: #f0f7ff;
+    --gold: #f0c050;
+    --text-muted: #8aadcc;
+    --font-size-base: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: var(--font-size-base); }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(29,92,186,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(13,34,68,0.8) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(26,58,110,0.15) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 60px 20px 40px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .brand-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blue-glow);
+    background: rgba(45,124,246,0.12);
+    border: 1px solid rgba(45,124,246,0.3);
+    border-radius: 50px;
+    padding: 6px 18px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Rubik', sans-serif;
+    font-size: clamp(2.2rem, 6.5vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, var(--blue-bright), var(--blue-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 auto 40px;
+  }
+
+  /* MUSCLE FILTER TABS */
+  .filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 40px;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+
+  .filter-tab {
+    padding: 10px 20px;
+    background: rgba(10,22,40,0.8);
+    border: 1px solid rgba(45,124,246,0.25);
+    border-radius: 50px;
+    color: var(--text-muted);
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-tab:hover {
+    border-color: var(--blue-bright);
+    color: var(--white);
+  }
+
+  .filter-tab.active {
+    background: rgba(45,124,246,0.2);
+    border-color: var(--blue-bright);
+    color: var(--white);
+    font-weight: 700;
+  }
+
+  /* MUSCLE GROUP SECTIONS */
+  .muscle-section {
+    margin-bottom: 48px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .muscle-section.hidden { display: none; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(45,124,246,0.2);
+  }
+
+  .section-icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--blue-accent), var(--blue-bright));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    box-shadow: 0 8px 24px rgba(45,124,246,0.3);
+  }
+
+  .section-info h2 {
+    font-family: 'Rubik', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--white);
+  }
+
+  .section-info span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+  }
+
+  /* VIDEO GRID */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .video-card {
+    background: rgba(13,34,68,0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(45,124,246,0.2);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: all 0.25s;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05);
+    cursor: pointer;
+  }
+
+  .video-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(45,124,246,0.5);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.4), 0 0 24px rgba(45,124,246,0.1);
+  }
+
+  .video-thumb {
+    position: relative;
+    width: 100%;
+    padding-top: 177.78%; /* 9:16 for shorts */
+    background: rgba(10,22,40,0.9);
+    overflow: hidden;
+  }
+
+  .video-thumb iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  .play-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, rgba(10,22,40,0.3) 0%, rgba(10,22,40,0.7) 100%);
+    transition: opacity 0.3s;
+    z-index: 2;
+  }
+
+  .play-btn {
+    width: 60px;
+    height: 60px;
+    background: rgba(45,124,246,0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    box-shadow: 0 8px 32px rgba(45,124,246,0.5);
+    transition: transform 0.2s;
+  }
+
+  .video-card:hover .play-btn {
+    transform: scale(1.1);
+  }
+
+  .play-btn svg {
+    width: 24px;
+    height: 24px;
+    fill: white;
+    margin-right: -3px;
+  }
+
+  .play-overlay-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 1px;
+  }
+
+  .video-info {
+    padding: 16px 18px;
+  }
+
+  .video-name {
+    font-family: 'Rubik', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .video-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--blue-glow);
+    background: rgba(45,124,246,0.12);
+    border: 1px solid rgba(45,124,246,0.25);
+    border-radius: 20px;
+    padding: 3px 10px;
+  }
+
+  .video-watch-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 8px 14px;
+    background: rgba(45,124,246,0.15);
+    border: 1px solid rgba(45,124,246,0.3);
+    border-radius: 10px;
+    color: var(--blue-glow);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .video-watch-btn:hover {
+    background: rgba(45,124,246,0.25);
+    border-color: var(--blue-bright);
+    color: var(--white);
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(8px);
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal-box {
+    background: rgba(13,34,68,0.95);
+    border: 1px solid rgba(45,124,246,0.3);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 420px;
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+    animation: fadeUp 0.3s ease both;
+  }
+
+  .modal-video {
+    position: relative;
+    width: 100%;
+    padding-top: 177.78%;
+  }
+
+  .modal-video iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+
+  .modal-info {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .modal-title {
+    font-family: 'Rubik', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .modal-close {
+    width: 36px;
+    height: 36px;
+    background: rgba(45,124,246,0.15);
+    border: 1px solid rgba(45,124,246,0.3);
+    border-radius: 50%;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .modal-close:hover {
+    background: rgba(45,124,246,0.3);
+    color: var(--white);
+  }
+
+  /* CTA */
+  .cta-section {
+    text-align: center;
+    padding: 60px 20px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .cta-section h2 {
+    font-family: 'Rubik', sans-serif;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: 900;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .cta-section p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 460px;
+    margin: 0 auto 32px;
+  }
+
+  .cta-ofek {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue-glow);
+    margin-bottom: 20px;
+  }
+
+  .cta-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .btn-wa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #25d366, #1ead54);
+    border-radius: 14px;
+    color: white;
+    text-decoration: none;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.25s;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.3);
+  }
+
+  .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(37,211,102,0.45); }
+
+  .btn-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 24px;
+    background: transparent;
+    border: 1px solid rgba(45,124,246,0.4);
+    border-radius: 14px;
+    color: var(--blue-glow);
+    text-decoration: none;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.25s;
+  }
+
+  .btn-info:hover { background: rgba(45,124,246,0.1); border-color: var(--blue-bright); transform: translateY(-2px); }
+
+  .wa-icon { width: 22px; height: 22px; fill: white; }
+
+  .footer {
+    text-align: center;
+    padding: 20px;
+    color: rgba(138,173,204,0.4);
+    font-size: 0.78rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ACCESSIBILITY BUTTON */
+  .accessibility-btn {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    width: 54px;
+    height: 54px;
+    background: linear-gradient(135deg, var(--blue-accent), var(--blue-bright));
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 8px 28px rgba(45,124,246,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s;
+  }
+
+  .accessibility-btn:hover { transform: scale(1.1); box-shadow: 0 12px 36px rgba(45,124,246,0.6); }
+
+  .accessibility-panel {
+    display: none;
+    position: fixed;
+    bottom: 90px;
+    left: 24px;
+    background: rgba(13,34,68,0.97);
+    border: 1px solid rgba(45,124,246,0.35);
+    border-radius: 18px;
+    padding: 20px;
+    z-index: 998;
+    min-width: 220px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+    backdrop-filter: blur(20px);
+    animation: fadeUp 0.25s ease both;
+  }
+
+  .accessibility-panel.open { display: block; }
+
+  .acc-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue-glow);
+    margin-bottom: 14px;
+  }
+
+  .acc-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .acc-row:last-child { margin-bottom: 0; }
+
+  .acc-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .acc-btn {
+    width: 30px;
+    height: 30px;
+    background: rgba(45,124,246,0.15);
+    border: 1px solid rgba(45,124,246,0.3);
+    border-radius: 8px;
+    color: var(--white);
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .acc-btn:hover { background: rgba(45,124,246,0.3); }
+
+  .acc-val {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 700;
+    color: var(--white);
+    min-width: 30px;
+    text-align: center;
+    font-size: 0.85rem;
+  }
+
+  .acc-toggle {
+    width: 40px;
+    height: 22px;
+    background: rgba(45,124,246,0.2);
+    border: 1px solid rgba(45,124,246,0.35);
+    border-radius: 20px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .acc-toggle.on { background: rgba(45,124,246,0.6); }
+
+  .acc-toggle::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+    top: 2px;
+    right: 2px;
+    transition: right 0.2s;
+  }
+
+  .acc-toggle.on::after { right: calc(100% - 18px); }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .video-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .video-info { padding: 12px; }
+    .video-name { font-size: 0.85rem; }
+    .filter-tabs { gap: 8px; }
+    .filter-tab { padding: 8px 14px; font-size: 0.82rem; }
+  }
+
+  @media (max-width: 380px) {
+    .video-grid { grid-template-columns: 1fr; }
+  }
+
+  /* High contrast mode */
+  body.high-contrast {
+    filter: contrast(1.4);
+  }
+</style>
+</head>
+<body>
+
+<!-- ACCESSIBILITY BUTTON -->
+<button class="accessibility-btn" onclick="toggleAccessibility()" aria-label="נגישות" title="הגדרות נגישות">♿</button>
+<div class="accessibility-panel" id="acc-panel">
+  <div class="acc-title">⚙ נגישות</div>
+  <div class="acc-row">
+    <span>גודל טקסט</span>
+    <div class="acc-controls">
+      <button class="acc-btn" onclick="changeFontSize(-1)">−</button>
+      <span class="acc-val" id="font-size-val">16</span>
+      <button class="acc-btn" onclick="changeFontSize(1)">+</button>
+    </div>
+  </div>
+  <div class="acc-row">
+    <span>ניגודיות גבוהה</span>
+    <div class="acc-toggle" id="contrast-toggle" onclick="toggleContrast()"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="brand-tag">אופק אוריאל • חטוב לנצח</div>
+    <h1>סרטוני <span class="highlight">הדרכה לתרגילים</span></h1>
+    <p>כל התרגילים בסרטון קצר וברור — מחולקים לפי קבוצות שרירים. לחץ על כל תרגיל לצפייה.</p>
+  </div>
+
+  <!-- FILTER TABS -->
+  <div class="filter-tabs">
+    <button class="filter-tab active" onclick="filterSection('all', this)">הכל</button>
+    <button class="filter-tab" onclick="filterSection('legs', this)">🦵 רגליים</button>
+    <button class="filter-tab" onclick="filterSection('back', this)">🔙 גב</button>
+    <button class="filter-tab" onclick="filterSection('chest', this)">💪 חזה</button>
+    <button class="filter-tab" onclick="filterSection('shoulders', this)">🏋️ כתפיים</button>
+    <button class="filter-tab" onclick="filterSection('triceps', this)">💪 יד אחורית</button>
+    <button class="filter-tab" onclick="filterSection('biceps', this)">💪 יד קידמית</button>
+  </div>
+
+  <!-- LEGS -->
+  <div class="muscle-section" id="section-legs">
+    <div class="section-header">
+      <div class="section-icon">🦵</div>
+      <div class="section-info">
+        <h2>רגליים</h2>
+        <span>LEGS • 3 תרגילים</span>
+      </div>
+    </div>
+    <div class="video-grid">
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/tegkgUfW3Bc', 'סקוואט')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/tegkgUfW3Bc/mqdefault.jpg" alt="סקוואט" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">סקוואט</div>
+          <span class="video-tag">רגליים</span>
+          <a href="https://youtube.com/shorts/tegkgUfW3Bc" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/680w2jSze3k', 'דדליפט')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/680w2jSze3k/mqdefault.jpg" alt="דדליפט" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">דדליפט</div>
+          <span class="video-tag">רגליים</span>
+          <a href="https://youtube.com/shorts/680w2jSze3k" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/6s3LG1LOQV8', 'היפ טרסט')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/6s3LG1LOQV8/mqdefault.jpg" alt="היפ טרסט" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">היפ טרסט</div>
+          <span class="video-tag">רגליים</span>
+          <a href="https://youtube.com/shorts/6s3LG1LOQV8" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BACK -->
+  <div class="muscle-section" id="section-back">
+    <div class="section-header">
+      <div class="section-icon">🔙</div>
+      <div class="section-info">
+        <h2>גב</h2>
+        <span>BACK • 7 תרגילים</span>
+      </div>
+    </div>
+    <div class="video-grid">
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/eFMIgLpzucE', 'מתח')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/eFMIgLpzucE/mqdefault.jpg" alt="מתח" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">מתח</div>
+          <span class="video-tag">גב</span>
+          <a href="https://youtube.com/shorts/eFMIgLpzucE" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/iPCOOd39SyQ', 'חתירה בפולי')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/iPCOOd39SyQ/mqdefault.jpg" alt="חתירה בפולי" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">חתירה בפולי</div>
+          <span class="video-tag">גב</span>
+          <a href="https://youtube.com/shorts/iPCOOd39SyQ" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/YU0LH7WUD9Q', 'חתירה יד יד בפולי')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/YU0LH7WUD9Q/mqdefault.jpg" alt="חתירה יד יד בפולי" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">חתירה יד יד בפולי</div>
+          <span class="video-tag">גב</span>
+          <a href="https://youtube.com/shorts/YU0LH7WUD9Q" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/e4lGfZ2ErUo', 'חתירה עם משקולת יד')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/e4lGfZ2ErUo/mqdefault.jpg" alt="חתירה עם משקולת יד" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">חתירה עם משקולת יד</div>
+          <span class="video-tag">גב</span>
+          <a href="https://youtube.com/shorts/e4lGfZ2ErUo" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/1g19TbNG4Rw', 'משיכת פולי עליון')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/1g19TbNG4Rw/mqdefault.jpg" alt="משיכת פולי עליון" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">משיכת פולי עליון</div>
+          <span class="video-tag">גב</span>
+          <a href="https://youtube.com/shorts/1g19TbNG4Rw" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/xASyx_w2kFQ', 'פול אובר')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/xASyx_w2kFQ/mqdefault.jpg" alt="פול אובר" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">פול אובר</div>
+          <span class="video-tag">גב</span>
+          <a href="https://youtube.com/shorts/xASyx_w2kFQ" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/EBct-vapKqM', 'פשיטת גו')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/EBct-vapKqM/mqdefault.jpg" alt="פשיטת גו" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">פשיטת גו</div>
+          <span class="video-tag">גב</span>
+          <a href="https://youtube.com/shorts/EBct-vapKqM" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHEST -->
+  <div class="muscle-section" id="section-chest">
+    <div class="section-header">
+      <div class="section-icon">💪</div>
+      <div class="section-info">
+        <h2>חזה</h2>
+        <span>CHEST • 3 תרגילים</span>
+      </div>
+    </div>
+    <div class="video-grid">
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/pYQhVDQpcm4', 'לחיצת חזה – באנץ פרס')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/pYQhVDQpcm4/mqdefault.jpg" alt="לחיצת חזה" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">לחיצת חזה – באנץ פרס</div>
+          <span class="video-tag">חזה</span>
+          <a href="https://youtube.com/shorts/pYQhVDQpcm4" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/PnOFdFaZwAk', 'פרפר בפולי')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/PnOFdFaZwAk/mqdefault.jpg" alt="פרפר בפולי" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">פרפר בפולי</div>
+          <span class="video-tag">חזה</span>
+          <a href="https://youtube.com/shorts/PnOFdFaZwAk" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/J_Qad5LuGE4', 'לחיצת חזה עם משקולות יד')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/J_Qad5LuGE4/mqdefault.jpg" alt="לחיצת חזה עם משקולות יד" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">לחיצת חזה עם משקולות יד</div>
+          <span class="video-tag">חזה</span>
+          <a href="https://youtube.com/shorts/J_Qad5LuGE4" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOULDERS -->
+  <div class="muscle-section" id="section-shoulders">
+    <div class="section-header">
+      <div class="section-icon">🏋️</div>
+      <div class="section-info">
+        <h2>כתפיים</h2>
+        <span>SHOULDERS • 5 תרגילים</span>
+      </div>
+    </div>
+    <div class="video-grid">
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/WVAmMdN9G0g', 'לחיצת כתפיים')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/WVAmMdN9G0g/mqdefault.jpg" alt="לחיצת כתפיים" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">לחיצת כתפיים</div>
+          <span class="video-tag">כתפיים</span>
+          <a href="https://youtube.com/shorts/WVAmMdN9G0g" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/HQf702g_WfQ', 'הרמת כתף משקולות יד')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/HQf702g_WfQ/mqdefault.jpg" alt="הרמת כתף משקולות יד" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">הרמת כתף משקולות יד</div>
+          <span class="video-tag">כתפיים</span>
+          <a href="https://youtube.com/shorts/HQf702g_WfQ" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/ZymVEMWQ9fA', 'הרחקת כתף בפולי')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/ZymVEMWQ9fA/mqdefault.jpg" alt="הרחקת כתף בפולי" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">הרחקת כתף בפולי</div>
+          <span class="video-tag">כתפיים</span>
+          <a href="https://youtube.com/shorts/ZymVEMWQ9fA" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/qdWJMzSk5Bg', 'פייס פול')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/qdWJMzSk5Bg/mqdefault.jpg" alt="פייס פול" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">פייס פול</div>
+          <span class="video-tag">כתפיים</span>
+          <a href="https://youtube.com/shorts/qdWJMzSk5Bg" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/pKectbXA4ls', 'כתף אחורית בפולי')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/pKectbXA4ls/mqdefault.jpg" alt="כתף אחורית בפולי" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">כתף אחורית בפולי</div>
+          <span class="video-tag">כתפיים</span>
+          <a href="https://youtube.com/shorts/pKectbXA4ls" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRICEPS -->
+  <div class="muscle-section" id="section-triceps">
+    <div class="section-header">
+      <div class="section-icon">💪</div>
+      <div class="section-info">
+        <h2>יד אחורית</h2>
+        <span>TRICEPS • 4 תרגילים</span>
+      </div>
+    </div>
+    <div class="video-grid">
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/hp07nakgfZ0', 'פשיטת מרפקים בפולי')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/hp07nakgfZ0/mqdefault.jpg" alt="פשיטת מרפקים בפולי" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">פשיטת מרפקים בפולי</div>
+          <span class="video-tag">יד אחורית</span>
+          <a href="https://youtube.com/shorts/hp07nakgfZ0" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/uoOUkLQqyPA', 'פשיטת מרפקים בפולי מעל הראש')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/uoOUkLQqyPA/mqdefault.jpg" alt="פשיטת מרפקים בפולי מעל הראש" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">פשיטת מרפקים בפולי מעל הראש</div>
+          <span class="video-tag">יד אחורית</span>
+          <a href="https://youtube.com/shorts/uoOUkLQqyPA" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/VxEoWJJSp20', 'לחיצה צרפתית')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/VxEoWJJSp20/mqdefault.jpg" alt="לחיצה צרפתית" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">לחיצה צרפתית</div>
+          <span class="video-tag">יד אחורית</span>
+          <a href="https://youtube.com/shorts/VxEoWJJSp20" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/c9S-MVGs-Y0', 'פשיטת מרפק יד יד בפולי')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/c9S-MVGs-Y0/mqdefault.jpg" alt="פשיטת מרפק יד יד בפולי" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">פשיטת מרפק יד יד בפולי</div>
+          <span class="video-tag">יד אחורית</span>
+          <a href="https://youtube.com/shorts/c9S-MVGs-Y0" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BICEPS -->
+  <div class="muscle-section" id="section-biceps">
+    <div class="section-header">
+      <div class="section-icon">💪</div>
+      <div class="section-info">
+        <h2>יד קידמית</h2>
+        <span>BICEPS • 4 תרגילים</span>
+      </div>
+    </div>
+    <div class="video-grid">
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/qGAwroWSyzY', 'כפיפת מרפק משקולת יד')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/qGAwroWSyzY/mqdefault.jpg" alt="כפיפת מרפק משקולת יד" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">כפיפת מרפק משקולת יד</div>
+          <span class="video-tag">יד קידמית</span>
+          <a href="https://youtube.com/shorts/qGAwroWSyzY" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/IbGkuhaQorg', 'כפיפת מרפק בפולי תחתון')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/IbGkuhaQorg/mqdefault.jpg" alt="כפיפת מרפק בפולי תחתון" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">כפיפת מרפק בפולי תחתון</div>
+          <span class="video-tag">יד קידמית</span>
+          <a href="https://youtube.com/shorts/IbGkuhaQorg" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/No7RtA1WTI4', 'כפיפת מרפק בתמיכה ליד')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/No7RtA1WTI4/mqdefault.jpg" alt="כפיפת מרפק בתמיכה ליד" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">כפיפת מרפק בתמיכה ליד</div>
+          <span class="video-tag">יד קידמית</span>
+          <a href="https://youtube.com/shorts/No7RtA1WTI4" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+      <div class="video-card" onclick="openModal('https://www.youtube.com/embed/9uu0t1OSBXA', 'הסבר שרירים ביד')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/9uu0t1OSBXA/mqdefault.jpg" alt="הסבר שרירים ביד" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div class="play-overlay">
+            <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <span class="play-overlay-label">לחץ לצפייה</span>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-name">הסבר שרירים ביד</div>
+          <span class="video-tag">יד קידמית</span>
+          <a href="https://youtube.com/shorts/9uu0t1OSBXA" target="_blank" class="video-watch-btn" onclick="event.stopPropagation()">▶ פתח ביוטיוב</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA SECTION -->
+  <div class="cta-section">
+    <h2>אופק, <span style="color: var(--blue-glow)">אני רוצה שתעזור לי<br>לאמן נכון ולהשיג תוצאות!</span></h2>
+    <p>הסרטונים הם רק ההתחלה. ליווי אישי יבטיח שתאמן נכון, תתקדם ותגיע לתוצאות אמיתיות.</p>
+    <span class="cta-ofek">📲 צור קשר עכשיו ונתחיל יחד</span>
+    <div class="cta-buttons">
+      <a href="https://wa.me/972544274370" target="_blank" class="btn-wa">
+        <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        שלח לאופק הודעה בוואטסאפ
+      </a>
+      <a href="https://fit-for-good.framer.website" target="_blank" class="btn-info">
+        ← פרטים על הליווי האישי
+      </a>
+    </div>
+  </div>
+
+  <div class="footer">© 2025 אופק אוריאל • חטוב לנצח | כל הזכויות שמורות</div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <div class="modal-video">
+      <iframe id="modal-iframe" src="" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+    </div>
+    <div class="modal-info">
+      <div class="modal-title" id="modal-title"></div>
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentFontSize = 16;
+  let highContrast = false;
+
+  function toggleAccessibility() {
+    document.getElementById('acc-panel').classList.toggle('open');
+  }
+
+  function changeFontSize(delta) {
+    currentFontSize = Math.max(12, Math.min(22, currentFontSize + delta));
+    document.documentElement.style.setProperty('--font-size-base', currentFontSize + 'px');
+    document.getElementById('font-size-val').textContent = currentFontSize;
+  }
+
+  function toggleContrast() {
+    highContrast = !highContrast;
+    document.body.classList.toggle('high-contrast', highContrast);
+    document.getElementById('contrast-toggle').classList.toggle('on', highContrast);
+  }
+
+  function filterSection(section, btn) {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+
+    const sections = ['legs','back','chest','shoulders','triceps','biceps'];
+    sections.forEach(s => {
+      const el = document.getElementById('section-' + s);
+      if (section === 'all' || section === s) {
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    });
+  }
+
+  function openModal(embedUrl, title) {
+    document.getElementById('modal-iframe').src = embedUrl + '?autoplay=1';
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModalBtn() {
+    document.getElementById('modal').classList.remove('open');
+    document.getElementById('modal-iframe').src = '';
+    document.body.style.overflow = '';
+  }
+
+  function closeModal(e) {
+    if (e.target === document.getElementById('modal')) {
+      closeModalBtn();
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModalBtn();
+  });
+</script>
+</body>
+</html>

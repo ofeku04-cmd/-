@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>פיצוח החסמים | חטוב לנצח – אופק אוריאל</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --blue-deep: #0d2244;
+    --blue-mid: #1a3a6e;
+    --blue-accent: #1e5cba;
+    --blue-bright: #2d7cf6;
+    --blue-glow: #4a9eff;
+    --white: #ffffff;
+    --gold: #f0c050;
+    --text-muted: #8aadcc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(29,92,186,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(13,34,68,0.8) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(26,58,110,0.15) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 56px 20px 36px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .brand-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--blue-glow);
+    background: rgba(45,124,246,0.12);
+    border: 1px solid rgba(45,124,246,0.3);
+    border-radius: 50px; padding: 6px 18px; margin-bottom: 22px;
+  }
+
+  .hero h1 {
+    font-family: 'Rubik', sans-serif;
+    font-size: clamp(2rem, 6.5vw, 3.2rem);
+    font-weight: 900; line-height: 1.1; margin-bottom: 14px;
+  }
+
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, var(--blue-bright), var(--blue-glow));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  .hero p {
+    font-size: 1rem; color: var(--text-muted); line-height: 1.7;
+    max-width: 460px; margin: 0 auto 32px;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 28px;
+    animation: fadeDown 0.6s ease 0.1s both;
+  }
+
+  .progress-bar-bg {
+    flex: 1; height: 6px; background: rgba(45,124,246,0.15);
+    border-radius: 10px; overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(to left, var(--blue-glow), var(--blue-bright));
+    border-radius: 10px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    width: 0%;
+  }
+
+  .progress-label {
+    font-size: 0.78rem; font-weight: 700; color: var(--blue-glow);
+    white-space: nowrap; font-family: 'Rubik', sans-serif;
+  }
+
+  /* ── QUESTION CARD ── */
+  .question-card {
+    background: rgba(13,34,68,0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(45,124,246,0.2);
+    border-radius: 24px;
+    padding: 36px 32px;
+    margin-bottom: 32px;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+    animation: fadeUp 0.45s ease both;
+  }
+
+  .question-number {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--blue-glow); margin-bottom: 14px;
+  }
+
+  .question-text {
+    font-family: 'Rubik', sans-serif;
+    font-size: clamp(1.1rem, 3.5vw, 1.35rem);
+    font-weight: 700; line-height: 1.4; margin-bottom: 24px;
+    color: var(--white);
+  }
+
+  /* ── ANSWER OPTIONS ── */
+  .options { display: flex; flex-direction: column; gap: 12px; }
+
+  .option-btn {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 16px 18px;
+    background: rgba(10,22,40,0.7);
+    border: 1px solid rgba(45,124,246,0.2);
+    border-radius: 14px;
+    color: var(--white);
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.95rem; line-height: 1.5;
+    cursor: pointer; text-align: right;
+    transition: all 0.2s; width: 100%;
+  }
+
+  .option-btn:hover {
+    background: rgba(45,124,246,0.15);
+    border-color: rgba(45,124,246,0.5);
+    transform: translateX(-3px);
+  }
+
+  .option-btn.selected {
+    background: rgba(45,124,246,0.25);
+    border-color: var(--blue-bright);
+    transform: translateX(-3px);
+  }
+
+  .option-btn.selected .option-letter {
+    background: var(--blue-bright);
+    color: white;
+    border-color: var(--blue-bright);
+  }
+
+  .option-letter {
+    flex-shrink: 0;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: rgba(45,124,246,0.1);
+    border: 1px solid rgba(45,124,246,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Rubik', sans-serif;
+    font-size: 0.85rem; font-weight: 700;
+    color: var(--blue-glow);
+    transition: all 0.2s;
+    margin-top: 1px;
+  }
+
+  .option-text { flex: 1; }
+
+  /* ── RESULTS PAGE ── */
+  .results-page {
+    display: none;
+    animation: fadeUp 0.5s ease both;
+    padding-bottom: 60px;
+  }
+
+  .results-page.show { display: block; }
+
+  .insight-card {
+    background: rgba(13,34,68,0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(45,124,246,0.2);
+    border-radius: 24px;
+    padding: 36px 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  .insight-tag {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); background: rgba(240,192,80,0.1);
+    border: 1px solid rgba(240,192,80,0.3);
+    border-radius: 50px; padding: 5px 14px; margin-bottom: 18px;
+  }
+
+  .insight-card h2 {
+    font-family: 'Rubik', sans-serif;
+    font-size: clamp(1.3rem, 4vw, 1.7rem);
+    font-weight: 900; line-height: 1.25; margin-bottom: 18px;
+  }
+
+  .insight-card h2 .gold { color: var(--gold); }
+  .insight-card h2 .blue { color: var(--blue-glow); }
+
+  .insight-text {
+    font-size: 0.97rem; color: var(--text-muted); line-height: 1.8;
+    margin-bottom: 14px;
+  }
+
+  .insight-text strong { color: var(--white); }
+
+  /* Pattern boxes */
+  .pattern-list { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
+
+  .pattern-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px 16px;
+    background: rgba(10,22,40,0.6);
+    border: 1px solid rgba(45,124,246,0.15);
+    border-radius: 12px;
+    font-size: 0.9rem; line-height: 1.5;
+  }
+
+  .pattern-icon {
+    font-size: 1.2rem; flex-shrink: 0; margin-top: 1px;
+  }
+
+  .pattern-content strong { color: var(--white); display: block; margin-bottom: 3px; font-size: 0.92rem; }
+  .pattern-content span { color: var(--text-muted); font-size: 0.85rem; }
+
+  /* Key insight highlight */
+  .key-insight {
+    background: linear-gradient(135deg, rgba(240,192,80,0.1), rgba(45,124,246,0.1));
+    border: 1px solid rgba(240,192,80,0.25);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin: 20px 0;
+    font-size: 1rem; line-height: 1.7; color: var(--text-muted);
+  }
+
+  .key-insight strong { color: var(--gold); display: block; font-family: 'Rubik', sans-serif; font-size: 1.05rem; margin-bottom: 6px; }
+
+  /* Solution card */
+  .solution-card {
+    background: linear-gradient(135deg, rgba(29,92,186,0.3), rgba(45,124,246,0.15));
+    border: 1px solid rgba(45,124,246,0.4);
+    border-radius: 24px;
+    padding: 32px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .solution-card h3 {
+    font-family: 'Rubik', sans-serif;
+    font-size: clamp(1.2rem, 4vw, 1.6rem);
+    font-weight: 900; line-height: 1.25; margin-bottom: 14px;
+  }
+
+  .solution-card p {
+    color: var(--text-muted); font-size: 0.97rem;
+    line-height: 1.7; margin-bottom: 26px; max-width: 440px; margin-left: auto; margin-right: auto;
+  }
+
+  /* Buttons */
+  .cta-buttons { display: flex; flex-direction: column; gap: 12px; max-width: 340px; margin: 0 auto; }
+
+  .btn-wa {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #25d366, #1ead54);
+    border-radius: 14px; color: white; text-decoration: none;
+    font-family: 'Rubik', sans-serif; font-weight: 700; font-size: 1rem;
+    transition: all 0.25s; box-shadow: 0 8px 30px rgba(37,211,102,0.3);
+  }
+  .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(37,211,102,0.45); }
+
+  .btn-info {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 14px 24px; background: transparent;
+    border: 1px solid rgba(45,124,246,0.4); border-radius: 14px;
+    color: var(--blue-glow); text-decoration: none;
+    font-family: 'Rubik', sans-serif; font-weight: 600; font-size: 0.95rem;
+    transition: all 0.25s;
+  }
+  .btn-info:hover { background: rgba(45,124,246,0.1); border-color: var(--blue-bright); transform: translateY(-2px); }
+
+  .wa-icon { width: 22px; height: 22px; fill: white; }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to left, transparent, rgba(45,124,246,0.3), transparent);
+    margin: 28px 0;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center; padding: 20px;
+    color: rgba(138,173,204,0.4); font-size: 0.78rem;
+    position: relative; z-index: 1;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+
+  /* ── ACCESSIBILITY ── */
+  #access-btn {
+    position: fixed; bottom: 24px; left: 24px; z-index: 9000;
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--blue-accent); border: 2px solid var(--blue-glow);
+    color: white; cursor: pointer; box-shadow: 0 4px 20px rgba(45,124,246,0.5);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  #access-btn:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(45,124,246,0.7); }
+
+  #access-panel {
+    position: fixed; bottom: 86px; left: 12px; z-index: 8999;
+    background: rgba(10,22,40,0.98); border: 1px solid rgba(45,124,246,0.35);
+    border-radius: 20px; padding: 18px 14px 14px; width: 310px;
+    box-shadow: 0 16px 60px rgba(0,0,0,0.6); display: none; backdrop-filter: blur(16px);
+  }
+  #access-panel.open { display: block; animation: fadeUp 0.25s ease both; }
+
+  #access-panel-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(45,124,246,0.2);
+  }
+  #access-panel-header span { font-size: 0.8rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--blue-glow); }
+  #access-close-btn {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: rgba(45,124,246,0.15); border: 1px solid rgba(45,124,246,0.3);
+    color: var(--text-muted); font-size: 0.85rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; transition: all 0.15s;
+  }
+  #access-close-btn:hover { background: rgba(45,124,246,0.3); color: white; }
+
+  .access-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+  .ac-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px; padding: 12px 6px 10px;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; color: var(--white); font-family: 'Heebo', sans-serif;
+    font-size: 0.72rem; cursor: pointer; transition: all 0.18s; text-align: center; line-height: 1.2;
+  }
+  .ac-btn:hover { background: rgba(45,124,246,0.2); border-color: var(--blue-bright); }
+  .ac-btn.ac-active { background: rgba(45,124,246,0.25); border-color: var(--blue-bright); color: var(--blue-glow); }
+  .ac-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+  .access-footer-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 8px; border-top: 1px solid rgba(45,124,246,0.15); }
+  .ac-footer-btn {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 9px 6px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; color: var(--text-muted); font-family: 'Heebo', sans-serif;
+    font-size: 0.7rem; cursor: pointer; transition: all 0.18s; text-align: center;
+  }
+  .ac-footer-btn:hover { background: rgba(45,124,246,0.15); border-color: rgba(45,124,246,0.4); color: white; }
+  .ac-footer-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; }
+
+  /* ── COOKIE BANNER ── */
+  #cookie-banner {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
+    background: rgba(10,22,40,0.97); border-top: 1px solid rgba(45,124,246,0.3);
+    padding: 18px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    backdrop-filter: blur(12px); animation: slideUp 0.4s ease both;
+  }
+  #cookie-banner p { flex: 1; font-size: 0.85rem; color: var(--text-muted); min-width: 200px; line-height: 1.5; }
+  #cookie-banner p a { color: var(--blue-glow); text-decoration: underline; cursor: pointer; }
+  #cookie-accept {
+    padding: 10px 22px;
+    background: linear-gradient(135deg, var(--blue-accent), var(--blue-bright));
+    border: none; border-radius: 10px; color: white;
+    font-family: 'Rubik', sans-serif; font-weight: 700; font-size: 0.9rem;
+    cursor: pointer; white-space: nowrap; transition: all 0.2s;
+  }
+  #cookie-accept:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(45,124,246,0.4); }
+
+  /* ── PRIVACY MODAL ── */
+  #privacy-overlay {
+    position: fixed; inset: 0; z-index: 10000;
+    background: rgba(5,12,25,0.85); backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  #privacy-overlay.open { display: flex; }
+  #privacy-modal {
+    background: var(--blue-deep); border: 1px solid rgba(45,124,246,0.3);
+    border-radius: 20px; padding: 32px 28px; max-width: 540px; width: 100%;
+    max-height: 80vh; overflow-y: auto; position: relative;
+    animation: fadeUp 0.3s ease both; box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+  }
+  #privacy-modal h2 { font-family: 'Rubik', sans-serif; font-size: 1.4rem; font-weight: 800; margin-bottom: 6px; }
+  #privacy-modal .privacy-tag { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--blue-glow); margin-bottom: 20px; display: block; }
+  #privacy-modal h3 { font-size: 0.95rem; font-weight: 700; color: var(--blue-glow); margin: 18px 0 6px; }
+  #privacy-modal p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+  #privacy-close {
+    position: absolute; top: 16px; left: 16px; width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(45,124,246,0.15); border: 1px solid rgba(45,124,246,0.3);
+    color: var(--text-muted); font-size: 1.1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+  }
+  #privacy-close:hover { background: rgba(45,124,246,0.3); color: white; }
+
+  body.high-contrast { filter: contrast(1.3) brightness(1.1); }
+
+  @media (max-width: 480px) {
+    .question-card, .insight-card, .solution-card { padding: 24px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero" id="hero-section">
+    <div class="brand-tag">אופק אוריאל • חטוב לנצח</div>
+    <h1>פיצוח <span class="highlight">החסמים</span><br>שלך</h1>
+    <p>4 שאלות קצרות שיגלו לך בדיוק <strong>למה הדרכים הקודמות לא החזיקו</strong> — ומה צריך להשתנות הפעם.</p>
+  </div>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-wrap" id="progress-wrap" style="display:none">
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+    <span class="progress-label" id="progress-label">1 / 4</span>
+  </div>
+
+  <!-- QUIZ SECTION -->
+  <div id="quiz-section"></div>
+
+  <!-- START BUTTON -->
+  <div id="start-section" style="text-align:center; padding-bottom: 60px; animation: fadeUp 0.7s ease 0.2s both;">
+    <div style="background: rgba(13,34,68,0.7); backdrop-filter:blur(20px); border:1px solid rgba(45,124,246,0.2); border-radius:24px; padding:36px 32px; margin-bottom:24px; box-shadow:0 20px 80px rgba(0,0,0,0.4);">
+      <div style="font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue-glow);margin-bottom:14px;">⏱ פחות מ-2 דקות</div>
+      <div style="font-family:'Rubik',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:10px;">אתה לא הבעיה.</div>
+      <p style="color:var(--text-muted);font-size:0.95rem;line-height:1.7;margin-bottom:24px;">רוב האנשים שנכשלו בתהליכים קודמים — נכשלו בגלל <strong style="color:var(--white)">הדרך</strong>, לא בגלל חוסר רצון. השאלון הזה יעזור לך להבין בדיוק איפה הדרך שלך נשברה.</p>
+      <button onclick="startQuiz()" style="width:100%;padding:16px;background:linear-gradient(135deg,var(--blue-accent),var(--blue-bright));border:none;border-radius:14px;color:white;font-family:'Rubik',sans-serif;font-size:1.1rem;font-weight:700;cursor:pointer;transition:all 0.25s;letter-spacing:0.5px;">
+        🚀 בואו נתחיל — גלה את החסם שלך
+      </button>
+    </div>
+  </div>
+
+  <!-- RESULTS PAGE -->
+  <div class="results-page" id="results-section">
+
+    <div class="insight-card">
+      <div class="insight-tag">🔍 הניתוח שלך</div>
+      <h2>התשובות שלך מראות שפעלת עד היום<br>כ<span class="gold">אדם בדיאטה</span> —<br>לא כ<span class="blue">אדם שחי בריא</span></h2>
+      <div class="divider"></div>
+      <p class="insight-text">זה אומר שנלחמת <strong>נגד עצמך</strong> כל הזמן. כל ארוחה הייתה קרב. כל אימון הייתה חובה. וזה דורש כמות אנרגיה עצומה שבסוף — <strong>נגמרת</strong>.</p>
+      <p class="insight-text">אבל שים לב לדבר אחד חשוב: <strong>זה לא אומר שאין לך כוח רצון</strong>. זה אומר שהכלים שהשתמשת בהם לא היו בנויים בשבילך.</p>
+    </div>
+
+    <div class="insight-card">
+      <div class="insight-tag">📋 הדפוסים שזיהינו</div>
+      <div class="pattern-list">
+        <div class="pattern-item">
+          <div class="pattern-icon">🎯</div>
+          <div class="pattern-content">
+            <strong>מטרות חיצוניות וזמניות</strong>
+            <span>ירידה מהירה לאירוע, להיראות טוב — אלה מטרות שנגמרות ברגע שמגיעים אליהן. אחרי כן אין כלום שמחזיק אותך.</span>
+          </div>
+        </div>
+        <div class="pattern-item">
+          <div class="pattern-icon">⚡</div>
+          <div class="pattern-content">
+            <strong>פעולות קיצוניות במקום הרגלים</strong>
+            <span>תפריטים נוקשים, הרעבה, אימונים מוגזמים — כולם "פרויקטים" זמניים, לא דרך חיים שאפשר לשמור עליה.</span>
+          </div>
+        </div>
+        <div class="pattern-item">
+          <div class="pattern-icon">🌊</div>
+          <div class="pattern-content">
+            <strong>הדיאטה הייתה "אורחת" בחיים שלך</strong>
+            <span>כשהחיים קרו — לחץ, עבודה, מילואים — הדיאטה הייתה הדבר הראשון שהלך, כי היא לא הייתה חלק אמיתי ממך.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight-card">
+      <div class="key-insight">
+        <strong>💡 הסוד שאף תפריט לא יספר לך:</strong>
+        הסוד לחיטוב שנשאר לתמיד הוא לא עוד תפריט — אלא <strong style="color:var(--white)">שינוי זהות</strong>. להפוך לאדם שמתאמן ואוכל נכון כי זה <em>מי שהוא</em>, ולא כי הוא <em>חייב</em>.
+      </div>
+      <p class="insight-text" style="margin-top:16px;">כשהזהות שלך משתנה, ההחלטות הופכות לאוטומטיות. אתה לא צריך "להתגבר" על עצמך כל בוקר — כי זה פשוט מה שאתה עושה.</p>
+    </div>
+
+    <div class="solution-card">
+      <h3>רוצה לדעת איך בונים את<br><span style="color:var(--blue-glow)">הזהות הזו</span> צעד אחר צעד?</h3>
+      <p>שלח לי הודעה ונבין יחד איך הופכים את זה לטבע שני שלך — בלי לחץ, בלי דיאטות רעב, ובלי לשנוא את עצמך בדרך.</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/972544274370?text=היי אופק, עשיתי את השאלון ורוצה לדבר על שינוי הזהות שלי" target="_blank" class="btn-wa">
+          <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          שלח הודעה לאופק עכשיו
+        </a>
+        <a href="https://fit-for-good.framer.website" target="_blank" class="btn-info">
+          ← פרטים על הליווי האישי
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">© 2025 אופק אוריאל • חטוב לנצח | כל הזכויות שמורות</div>
+
+</div><!-- /container -->
+
+
+<!-- ── ACCESSIBILITY BUTTON ── -->
+<button id="access-btn" onclick="toggleAccess()" aria-label="נגישות" title="אפשרויות נגישות">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1.5"/><path d="M5 9h14M9 9l1 11 2-4 2 4 1-11"/></svg>
+</button>
+
+<div id="access-panel" role="dialog" aria-label="אפשרויות נגישות">
+  <div id="access-panel-header">
+    <span>♿ נגישות</span>
+    <button id="access-close-btn" onclick="toggleAccess()">✕</button>
+  </div>
+  <div class="access-grid">
+    <button class="ac-btn" id="ac-mono" onclick="acToggle('mono', applyMono)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>מונוכרום
+    </button>
+    <button class="ac-btn" id="ac-anim" onclick="acToggle('anim', applyNoAnim)">
+      <svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/></svg>ביטול הבהובים
+    </button>
+    <button class="ac-btn" onclick="toggleAccess()">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>סגירה קיצונית
+    </button>
+    <button class="ac-btn" id="ac-by" onclick="acToggle('by', applyBlackYellow)">
+      <svg viewBox="0 0 24 24"><path d="M12 3l9 18H3z"/></svg>שחור צהוב
+    </button>
+    <button class="ac-btn" id="ac-hc" onclick="acToggle('hc', applyHighContrast)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg>ניגודיות גבוהה
+    </button>
+    <button class="ac-btn" id="ac-sepia" onclick="acToggle('sepia', applySepia)">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18"/></svg>ספיה
+    </button>
+    <button class="ac-btn" id="ac-links" onclick="acToggle('links', applyHighlightLinks)">
+      <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>הדגשת קישורים
+    </button>
+    <button class="ac-btn" id="ac-heads" onclick="acToggle('heads', applyHighlightHeadings)">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg>הדגשת כותרות
+    </button>
+    <button class="ac-btn" id="ac-inv" onclick="acToggle('inv', applyInvert)">
+      <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>היפוך צבעים
+    </button>
+    <button class="ac-btn" onclick="changeFontSize(1)">
+      <svg viewBox="0 0 24 24"><path d="M17 9l2 2 2-2M19 11V7"/><text x="2" y="18" font-size="13" fill="currentColor" stroke="none" font-family="sans-serif" font-weight="bold">A</text></svg>הגדלת גופן
+    </button>
+    <button class="ac-btn" id="ac-font" onclick="acToggle('font', applyReadableFont)">
+      <svg viewBox="0 0 24 24"><path d="M4 7V5h16v2M9 20h6M12 5v15"/></svg>גופן קריא
+    </button>
+    <button class="ac-btn" onclick="changeFontSize(-1)">
+      <svg viewBox="0 0 24 24"><path d="M17 11h4"/><text x="2" y="18" font-size="10" fill="currentColor" stroke="none" font-family="sans-serif">A</text></svg>הקטנת גופן
+    </button>
+    <button class="ac-btn" onclick="changeZoom(-0.1)">
+      <svg viewBox="0 0 24 24"><path d="M21 21l-4.35-4.35M11 6v10M6 11h10"/><circle cx="11" cy="11" r="7"/></svg>הקטנת מסך
+    </button>
+    <button class="ac-btn" onclick="changeZoom(0.1)">
+      <svg viewBox="0 0 24 24"><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/><circle cx="11" cy="11" r="7"/></svg>הגדלת מסך
+    </button>
+    <button class="ac-btn" onclick="resetAccess()">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>איפוס
+    </button>
+  </div>
+  <div class="access-footer-btns">
+    <button class="ac-footer-btn" onclick="sendAccessReport()">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10h8M8 14h5"/></svg>דיווח הפרה
+    </button>
+    <button class="ac-footer-btn" onclick="showAccessDeclaration()">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2 2"/></svg>הצהרת נגישות
+    </button>
+    <button class="ac-footer-btn" onclick="resetAccess()">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>איפוס הגדרות
+    </button>
+  </div>
+</div>
+
+<!-- COOKIE BANNER -->
+<div id="cookie-banner">
+  <p>אנו משתמשים בעוגיות כדי לשפר את חוויית הגלישה שלך. בהמשך השימוש באתר אתה מסכים ל<a onclick="openPrivacy()">מדיניות הפרטיות</a> שלנו.</p>
+  <button id="cookie-accept" onclick="acceptCookies()">✓ אני מאשר</button>
+</div>
+
+<!-- PRIVACY MODAL -->
+<div id="privacy-overlay" onclick="closePrivacyOutside(event)">
+  <div id="privacy-modal">
+    <button id="privacy-close" onclick="closePrivacy()" aria-label="סגור">✕</button>
+    <h2>מדיניות פרטיות</h2>
+    <span class="privacy-tag">חטוב לנצח • אופק אוריאל</span>
+    <h3>1. איסוף מידע</h3>
+    <p>הדף אינו אוסף ואינו שומר מידע אישי מזהה. תשובות השאלון מעובדות באופן מקומי בדפדפן שלך בלבד ואינן נשלחות לשום שרת.</p>
+    <h3>2. עוגיות (Cookies)</h3>
+    <p>אנו משתמשים בעוגיה אחת בלבד לשמירת אישור העוגיות שלך. אין שימוש בעוגיות שיווקיות או מעקב.</p>
+    <h3>3. שיתוף מידע</h3>
+    <p>אנו לא מוכרים, לא משכירים ולא משתפים שום מידע עם צדדים שלישיים.</p>
+    <h3>4. קישורים חיצוניים</h3>
+    <p>הדף מכיל קישורים לוואטסאפ ולאתר הליווי. לאחר הלחיצה אתה כפוף למדיניות הפרטיות של אותם שירותים.</p>
+    <h3>5. יצירת קשר</h3>
+    <p>לכל שאלה בנושא פרטיות, ניתן לפנות אלינו דרך <a href="https://wa.me/972544274370" style="color:var(--blue-glow)">וואטסאפ</a>.</p>
+  </div>
+</div>
+
+
+<script>
+// ── QUIZ DATA ──
+const questions = [
+  {
+    text: "מה הייתה המטרה העיקרית שלך בתהליכים הקודמים?",
+    options: [
+      "לרדת X קילוגרם כמה שיותר מהר",
+      "להיראות טוב יותר לאירוע ספציפי (חתונה / קיץ)",
+      "פשוט \"להיות בדיאטה\" כי הרגשתי לא טוב עם עצמי"
+    ]
+  },
+  {
+    text: "מה מהבאים הכי קרוב למה שניסית עד היום?",
+    options: [
+      "תפריט נוקשה וספירת קלוריות אובססיבית",
+      "הרעבה או הימנעות מוחלטת מפחמימות / מתוקים",
+      "אימונים מוגזמים בלי תוכנית מסודרת"
+    ]
+  },
+  {
+    text: "למה לדעתך זה לא החזיק מעמד בסוף?",
+    options: [
+      "נגמר לי כוח הרצון והתעייפתי מהמגבלות",
+      "החיים \"קרו\" (לחץ, עבודה, מילואים) ולא הצלחתי לשלב את זה",
+      "הגעתי ליעד ושחררתי את הרסן בבת אחת"
+    ]
+  },
+  {
+    text: "מה הדבר שהכי חסר לך כדי להצליח הפעם באמת?",
+    options: [
+      "מישהו שיגיד לי בדיוק מה לעשות וילווה אותי בקושי",
+      "שיטה שמתאימה לסדר היום שלי ולא דורשת ממני להשתעבד",
+      "הבנה של \"איך הראש עובד\" כדי לא להישבר בכל פעם מחדש"
+    ]
+  }
+];
+
+const LETTERS = ['א', 'ב', 'ג'];
+let current = 0;
+let answers = [];
+
+function startQuiz() {
+  document.getElementById('start-section').style.display = 'none';
+  document.getElementById('hero-section').style.paddingBottom = '0';
+  document.getElementById('progress-wrap').style.display = 'flex';
+  renderQuestion(0);
+}
+
+function renderQuestion(idx) {
+  current = idx;
+  updateProgress(idx);
+
+  const q = questions[idx];
+  const container = document.getElementById('quiz-section');
+
+  container.innerHTML = '';
+  const card = document.createElement('div');
+  card.className = 'question-card';
+  card.style.animationDelay = '0s';
+
+  card.innerHTML = `
+    <div class="question-number">שאלה ${idx + 1} מתוך ${questions.length}</div>
+    <div class="question-text">${q.text}</div>
+    <div class="options">
+      ${q.options.map((opt, i) => `
+        <button class="option-btn" onclick="selectAnswer(${idx}, ${i}, this)">
+          <span class="option-letter">${LETTERS[i]}</span>
+          <span class="option-text">${opt}</span>
+        </button>
+      `).join('')}
+    </div>
+  `;
+
+  container.appendChild(card);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function selectAnswer(qIdx, aIdx, btn) {
+  // Highlight selected
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+
+  answers[qIdx] = aIdx;
+
+  // Auto-advance after short delay
+  setTimeout(() => {
+    if (qIdx < questions.length - 1) {
+      renderQuestion(qIdx + 1);
+    } else {
+      showResults();
+    }
+  }, 420);
+}
+
+function updateProgress(idx) {
+  const pct = ((idx) / questions.length) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = (idx + 1) + ' / ' + questions.length;
+}
+
+function showResults() {
+  document.getElementById('progress-fill').style.width = '100%';
+  document.getElementById('progress-label').textContent = '✓ הושלם';
+
+  document.getElementById('quiz-section').innerHTML = '';
+  document.getElementById('progress-wrap').style.display = 'none';
+
+  const results = document.getElementById('results-section');
+  results.classList.add('show');
+
+  setTimeout(() => {
+    results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 200);
+}
+
+// ── ACCESSIBILITY ──
+const acState = {};
+let fontSize = 100, zoomLevel = 1;
+
+function toggleAccess() { document.getElementById('access-panel').classList.toggle('open'); }
+
+function acToggle(key, fn) {
+  acState[key] = !acState[key];
+  document.getElementById('ac-' + key)?.classList.toggle('ac-active', acState[key]);
+  fn(acState[key]);
+}
+function applyMono(on) { document.body.style.filter = on ? 'grayscale(1)' : ''; }
+function applyHighContrast(on) {
+  document.body.classList.toggle('high-contrast', on);
+  document.documentElement.style.setProperty('--text-muted', on ? '#ffffff' : '#8aadcc');
+}
+function applyInvert(on) { document.body.style.filter = on ? 'invert(1) hue-rotate(180deg)' : ''; }
+function applySepia(on) { document.body.style.filter = on ? 'sepia(0.7)' : ''; }
+function applyBlackYellow(on) {
+  if (on) {
+    document.body.style.background = '#000'; document.body.style.color = '#FFD600';
+    document.documentElement.style.setProperty('--blue-glow','#FFD600');
+    document.documentElement.style.setProperty('--text-muted','#FFD600');
+  } else {
+    document.body.style.background = ''; document.body.style.color = '';
+    document.documentElement.style.removeProperty('--blue-glow');
+    document.documentElement.style.removeProperty('--text-muted');
+  }
+}
+function applyNoAnim(on) {
+  let s = document.getElementById('no-anim-style');
+  if (!s) { s = document.createElement('style'); s.id='no-anim-style'; document.head.appendChild(s); }
+  s.textContent = on ? '*, *::before, *::after { animation: none !important; transition: none !important; }' : '';
+}
+function applyHighlightLinks(on) {
+  let s = document.getElementById('hl-links-style');
+  if (!s) { s = document.createElement('style'); s.id='hl-links-style'; document.head.appendChild(s); }
+  s.textContent = on ? 'a { outline: 2px solid #FFD600 !important; background: rgba(255,214,0,0.15) !important; border-radius:3px; }' : '';
+}
+function applyHighlightHeadings(on) {
+  let s = document.getElementById('hl-heads-style');
+  if (!s) { s = document.createElement('style'); s.id='hl-heads-style'; document.head.appendChild(s); }
+  s.textContent = on ? 'h1,h2,h3,h4,h5,h6 { border-right: 4px solid #4a9eff !important; padding-right: 8px !important; }' : '';
+}
+function applyReadableFont(on) { document.body.style.fontFamily = on ? 'Arial, sans-serif' : ''; }
+function changeFontSize(dir) {
+  fontSize = Math.max(80, Math.min(150, fontSize + dir * 10));
+  document.body.style.fontSize = fontSize + '%';
+}
+function changeZoom(dir) {
+  zoomLevel = Math.max(0.6, Math.min(1.5, parseFloat((zoomLevel + dir).toFixed(1))));
+  document.body.style.zoom = zoomLevel;
+}
+function resetAccess() {
+  Object.keys(acState).forEach(k => { acState[k] = false; document.getElementById('ac-' + k)?.classList.remove('ac-active'); });
+  document.body.style.cssText = ''; fontSize = 100; zoomLevel = 1;
+  ['no-anim-style','hl-links-style','hl-heads-style'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = ''; });
+  document.documentElement.style.removeProperty('--text-muted');
+  document.documentElement.style.removeProperty('--blue-glow');
+}
+function sendAccessReport() {
+  window.open('mailto:ofek@fit-for-good.com?subject=דיווח נגישות&body=שלום, ברצוני לדווח על בעיית נגישות באתר.', '_blank');
+}
+function showAccessDeclaration() {
+  alert('הצהרת נגישות\n\nאתר זה נבנה תוך מחויבות לנגישות. אנו שואפים לעמוד בדרישות תקן WCAG 2.1 ברמה AA.\nלפרטים נוספים או לדיווח על בעיות, צרו קשר דרך כפתור דיווח ההפרה.');
+}
+
+document.addEventListener('click', function(e) {
+  const panel = document.getElementById('access-panel');
+  const btn = document.getElementById('access-btn');
+  if (panel.classList.contains('open') && !panel.contains(e.target) && e.target !== btn) {
+    panel.classList.remove('open');
+  }
+});
+
+// ── COOKIES ──
+function acceptCookies() {
+  document.getElementById('cookie-banner').style.display = 'none';
+  document.cookie = 'cookie_consent=1;max-age=31536000;path=/';
+}
+(function() {
+  if (document.cookie.includes('cookie_consent=1')) {
+    document.getElementById('cookie-banner').style.display = 'none';
+  }
+})();
+
+// ── PRIVACY ──
+function openPrivacy() { document.getElementById('privacy-overlay').classList.add('open'); }
+function closePrivacy() { document.getElementById('privacy-overlay').classList.remove('open'); }
+function closePrivacyOutside(e) { if (e.target === document.getElementById('privacy-overlay')) closePrivacy(); }
+</script>
+</body>
+</html>

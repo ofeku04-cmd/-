@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מחשבון ירידה/עלייה במשקל | חטוב לנצח – אופק אוריאל</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --blue-deep: #0d2244;
+    --blue-mid: #1a3a6e;
+    --blue-accent: #1e5cba;
+    --blue-bright: #2d7cf6;
+    --blue-glow: #4a9eff;
+    --sky: #e8f4ff;
+    --white: #ffffff;
+    --soft-white: #f0f7ff;
+    --gold: #f0c050;
+    --text-muted: #8aadcc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(29,92,186,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(13,34,68,0.8) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(26,58,110,0.15) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 60px 20px 40px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .brand-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blue-glow);
+    background: rgba(45,124,246,0.12);
+    border: 1px solid rgba(45,124,246,0.3);
+    border-radius: 50px;
+    padding: 6px 18px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Rubik', sans-serif;
+    font-size: clamp(2.2rem, 6.5vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, var(--blue-bright), var(--blue-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 480px;
+    margin: 0 auto 40px;
+  }
+
+  /* CARD */
+  .calc-card {
+    background: rgba(13,34,68,0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(45,124,246,0.2);
+    border-radius: 24px;
+    padding: 40px 36px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s ease 0.2s both;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  .section-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue-glow);
+    margin-bottom: 20px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  input[type="number"], select {
+    background: rgba(10,22,40,0.8);
+    border: 1px solid rgba(45,124,246,0.25);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: var(--white);
+    font-family: 'Heebo', sans-serif;
+    font-size: 1rem;
+    transition: all 0.2s;
+    outline: none;
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input[type="number"]:focus, select:focus {
+    border-color: var(--blue-bright);
+    background: rgba(10,22,40,1);
+    box-shadow: 0 0 0 3px rgba(45,124,246,0.15);
+  }
+
+  input::placeholder { color: rgba(138,173,204,0.4); }
+  select option { background: var(--blue-deep); color: var(--white); }
+
+  /* Toggle buttons */
+  .toggle-group { display: flex; gap: 10px; }
+
+  .toggle-btn {
+    flex: 1;
+    padding: 12px;
+    background: rgba(10,22,40,0.8);
+    border: 1px solid rgba(45,124,246,0.25);
+    border-radius: 12px;
+    color: var(--text-muted);
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .toggle-btn.active {
+    background: rgba(45,124,246,0.2);
+    border-color: var(--blue-bright);
+    color: var(--white);
+  }
+
+  /* Slider row */
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  .slider-row input[type="range"] {
+    flex: 1;
+    height: 4px;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 0;
+    border: none;
+    background: linear-gradient(to left, var(--blue-bright) 0%, rgba(45,124,246,0.2) 100%);
+    accent-color: var(--blue-bright);
+    outline: none;
+  }
+
+  .slider-val {
+    font-weight: 700;
+    color: var(--blue-glow);
+    font-size: 1rem;
+    min-width: 80px;
+    text-align: center;
+    font-family: 'Rubik', sans-serif;
+  }
+
+  /* Workout counter */
+  .workout-counter {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: rgba(10,22,40,0.8);
+    border: 1px solid rgba(45,124,246,0.25);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .counter-btn {
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: none;
+    color: var(--blue-glow);
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .counter-btn:hover { background: rgba(45,124,246,0.15); }
+
+  .counter-val {
+    flex: 1;
+    text-align: center;
+    font-family: 'Rubik', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  /* Goal weight live preview */
+  .goal-preview {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,22,40,0.5);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 8px;
+    font-size: 0.85rem;
+  }
+
+  .goal-preview span { color: var(--text-muted); }
+  .goal-preview strong { color: var(--white); font-family: 'Rubik', sans-serif; }
+
+  .diff-badge {
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-family: 'Rubik', sans-serif;
+  }
+
+  .diff-lose { background: rgba(94,196,255,0.15); color: #5ec4ff; }
+  .diff-gain { background: rgba(127,255,122,0.15); color: #7fff7a; }
+  .diff-same { background: rgba(240,192,80,0.15); color: var(--gold); }
+
+  /* CTA Button */
+  .calc-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--blue-accent), var(--blue-bright));
+    border: none;
+    border-radius: 14px;
+    color: white;
+    font-family: 'Rubik', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s;
+    margin-top: 8px;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.5px;
+  }
+
+  .calc-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .calc-btn:hover::before { opacity: 1; }
+  .calc-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(45,124,246,0.4); }
+  .calc-btn:active { transform: translateY(0); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to left, transparent, rgba(45,124,246,0.3), transparent);
+    margin: 32px 0;
+  }
+
+  /* RESULTS */
+  .results { display: none; animation: fadeUp 0.5s ease both; }
+  .results.show { display: block; }
+
+  .results-header { text-align: center; margin-bottom: 24px; }
+
+  .results-header h2 {
+    font-family: 'Rubik', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .results-header p { color: var(--text-muted); font-size: 0.9rem; }
+
+  /* Big result card */
+  .result-hero {
+    background: linear-gradient(135deg, rgba(29,92,186,0.35), rgba(45,124,246,0.18));
+    border: 1px solid rgba(45,124,246,0.45);
+    border-radius: 20px;
+    padding: 28px 24px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .result-hero .eta-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .result-hero .eta-date {
+    font-family: 'Rubik', sans-serif;
+    font-size: clamp(1.8rem, 6vw, 2.8rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--blue-glow), var(--white));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .result-hero .eta-weeks {
+    font-size: 1rem;
+    color: var(--text-muted);
+  }
+
+  .result-hero .eta-weeks strong {
+    color: var(--white);
+    font-family: 'Rubik', sans-serif;
+  }
+
+  /* Stats grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .stat-card {
+    background: rgba(10,22,40,0.8);
+    border: 1px solid rgba(45,124,246,0.18);
+    border-radius: 14px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .stat-value {
+    font-family: 'Rubik', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--white);
+  }
+
+  .stat-unit { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* Weekly plan */
+  .weekly-plan {
+    background: rgba(10,22,40,0.6);
+    border: 1px solid rgba(45,124,246,0.15);
+    border-radius: 16px;
+    padding: 20px;
+  }
+
+  .weekly-plan h3 {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .plan-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(45,124,246,0.1);
+    font-size: 0.9rem;
+  }
+
+  .plan-row:last-child { border-bottom: none; }
+  .plan-row .plan-name { color: var(--text-muted); }
+  .plan-row .plan-val { font-weight: 700; font-family: 'Rubik', sans-serif; }
+
+  /* Progress milestones */
+  .milestones {
+    background: rgba(10,22,40,0.6);
+    border: 1px solid rgba(45,124,246,0.15);
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 14px;
+  }
+
+  .milestones h3 {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .milestone {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .milestone:last-child { margin-bottom: 0; }
+
+  .milestone-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--blue-bright);
+    flex-shrink: 0;
+    box-shadow: 0 0 8px rgba(45,124,246,0.6);
+  }
+
+  .milestone-dot.gold { background: var(--gold); box-shadow: 0 0 8px rgba(240,192,80,0.6); }
+  .milestone-dot.green { background: #7fff7a; box-shadow: 0 0 8px rgba(127,255,122,0.6); }
+
+  .milestone-text { font-size: 0.88rem; color: var(--text-muted); line-height: 1.4; }
+  .milestone-text strong { color: var(--white); }
+
+  /* Motivation banner */
+  .motivation-banner {
+    background: linear-gradient(135deg, rgba(240,192,80,0.1), rgba(45,124,246,0.1));
+    border: 1px solid rgba(240,192,80,0.25);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-top: 14px;
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .motivation-banner strong { color: var(--gold); display: block; font-size: 1.1rem; margin-bottom: 4px; font-family: 'Rubik', sans-serif; }
+
+  /* CTA SECTION */
+  .cta-section {
+    text-align: center;
+    padding: 0 0 60px;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+
+  .cta-section h2 {
+    font-family: 'Rubik', sans-serif;
+    font-size: clamp(1.5rem, 5vw, 2.2rem);
+    font-weight: 900;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .cta-section p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 10px;
+    line-height: 1.6;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-ofek {
+    color: var(--blue-glow);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 28px;
+    display: block;
+  }
+
+  .cta-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .btn-wa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #25d366, #1ead54);
+    border-radius: 14px;
+    color: white;
+    text-decoration: none;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.25s;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.3);
+  }
+
+  .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(37,211,102,0.45); }
+
+  .btn-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 24px;
+    background: transparent;
+    border: 1px solid rgba(45,124,246,0.4);
+    border-radius: 14px;
+    color: var(--blue-glow);
+    text-decoration: none;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.25s;
+  }
+
+  .btn-info:hover { background: rgba(45,124,246,0.1); border-color: var(--blue-bright); transform: translateY(-2px); }
+
+  .wa-icon { width: 22px; height: 22px; fill: white; }
+
+  .footer {
+    text-align: center;
+    padding: 20px;
+    color: rgba(138,173,204,0.4);
+    font-size: 0.78rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px) {
+    .calc-card { padding: 28px 18px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="brand-tag">אופק אוריאל • חטוב לנצח</div>
+    <h1>חזה מתי תגיע<br>ל<span class="highlight">משקל המטרה</span> שלך</h1>
+    <p>הזן את הנתונים שלך וקבל תאריך משוער מדויק — כמה שבועות ייקח לך להגיע ליעד, ומה הגירעון הקלורי שתצטרך.</p>
+  </div>
+
+  <!-- CALCULATOR CARD -->
+  <div class="calc-card">
+    <div class="section-title">📊 מחשבון חיזוי משקל</div>
+
+    <div class="form-grid">
+
+      <!-- Gender -->
+      <div class="form-group full">
+        <label>מין</label>
+        <div class="toggle-group">
+          <button class="toggle-btn active" id="btn-male" onclick="setGender('male')">♂ גבר</button>
+          <button class="toggle-btn" id="btn-female" onclick="setGender('female')">♀ אישה</button>
+        </div>
+      </div>
+
+      <!-- Age -->
+      <div class="form-group">
+        <label>גיל (שנים)</label>
+        <input type="number" id="age" placeholder="28" min="10" max="100">
+      </div>
+
+      <!-- Height -->
+      <div class="form-group">
+        <label>גובה (ס"מ)</label>
+        <input type="number" id="height" placeholder="175" min="100" max="250">
+      </div>
+
+      <!-- Current weight -->
+      <div class="form-group">
+        <label>משקל נוכחי (ק"ג)</label>
+        <input type="number" id="weight" placeholder="85" min="30" max="300" oninput="updateGoalSlider()">
+      </div>
+
+      <!-- Goal weight slider -->
+      <div class="form-group">
+        <label>משקל מטרה (ק"ג)</label>
+        <div class="slider-row">
+          <input type="range" id="goal-slider" min="30" max="200" step="0.5" value="75" oninput="updateGoalVal(this.value)">
+          <span class="slider-val" id="goal-val">75 ק"ג</span>
+        </div>
+        <div class="goal-preview" id="goal-preview">
+          <span>הפרש:</span>
+          <span class="diff-badge diff-lose" id="diff-badge">−10 ק"ג</span>
+          <strong id="goal-direction">ירידה</strong>
+        </div>
+      </div>
+
+      <!-- Job type -->
+      <div class="form-group full">
+        <label>סוג עיסוק</label>
+        <div class="toggle-group">
+          <button class="toggle-btn active" id="btn-office" onclick="setJob('office')">💻 עבודה משרדית</button>
+          <button class="toggle-btn" id="btn-physical" onclick="setJob('physical')">🔨 עבודה פיזית</button>
+        </div>
+      </div>
+
+      <!-- Steps -->
+      <div class="form-group full">
+        <label>ממוצע צעדים יומי</label>
+        <div class="slider-row">
+          <input type="range" id="steps-range" min="1000" max="25000" step="500" value="7000" oninput="updateSteps(this.value)">
+          <span class="slider-val" id="steps-val">7,000 צעד</span>
+        </div>
+      </div>
+
+      <!-- Workouts per week -->
+      <div class="form-group full">
+        <label>כמות אימונים בשבוע</label>
+        <div class="workout-counter">
+          <button class="counter-btn" onclick="changeWorkouts(-1)">−</button>
+          <span class="counter-val" id="workout-val">3 ימים</span>
+          <button class="counter-btn" onclick="changeWorkouts(1)">+</button>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="calc-btn" onclick="calculate()">⚡ חשב את מסלול ההצלחה שלי</button>
+
+    <!-- RESULTS -->
+    <div class="results" id="results">
+      <div class="divider"></div>
+
+      <div class="results-header">
+        <h2 id="res-headline">התחזית שלך 🎯</h2>
+        <p id="res-subtitle">על בסיס הנתונים שהזנת</p>
+      </div>
+
+      <!-- Hero date -->
+      <div class="result-hero">
+        <div class="eta-label">תאריך יעד משוער</div>
+        <div class="eta-date" id="res-date">—</div>
+        <div class="eta-weeks" id="res-weeks">—</div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">TDEE</div>
+          <div class="stat-value" id="res-tdee">—</div>
+          <div class="stat-unit">קק"ל ליום</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">יעד קלורי</div>
+          <div class="stat-value" id="res-target">—</div>
+          <div class="stat-unit">קק"ל ליום</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">קצב שבועי</div>
+          <div class="stat-value" id="res-weekly">—</div>
+          <div class="stat-unit">ק"ג בשבוע</div>
+        </div>
+      </div>
+
+      <!-- Weekly plan -->
+      <div class="weekly-plan">
+        <h3>📋 תוכנית הפעולה שלך</h3>
+        <div class="plan-row">
+          <span class="plan-name">🔥 BMR (חילוף חומרים בסיסי)</span>
+          <span class="plan-val" id="plan-bmr">—</span>
+        </div>
+        <div class="plan-row">
+          <span class="plan-name">⚡ גירעון / עודף יומי</span>
+          <span class="plan-val" id="plan-deficit">—</span>
+        </div>
+        <div class="plan-row">
+          <span class="plan-name">🏋️ אימונים בשבוע</span>
+          <span class="plan-val" id="plan-workouts">—</span>
+        </div>
+        <div class="plan-row">
+          <span class="plan-name">📅 הפרש כולל לסגירה</span>
+          <span class="plan-val" id="plan-total">—</span>
+        </div>
+      </div>
+
+      <!-- Milestones -->
+      <div class="milestones" id="milestones-box">
+        <h3>🏁 אבני דרך</h3>
+        <div id="milestones-list"></div>
+      </div>
+
+      <!-- Motivation -->
+      <div class="motivation-banner" id="motivation-banner">
+        <strong id="motiv-title">אופק אומר:</strong>
+        <span id="motiv-text"></span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CTA SECTION -->
+  <div class="cta-section" id="cta">
+    <h2>אופק, <span style="color: var(--blue-glow)">אני רוצה שתעזור לי<br>להגיע למטרה הזאת!</span></h2>
+    <p>המספרים הם רק ההתחלה. ליווי אישי יעזור לך להגיע לתוצאות אמיתיות — בלי ניחושים, בלי בזבוז זמן.</p>
+    <span class="cta-ofek">📲 צור קשר עכשיו ונתחיל יחד</span>
+    <div class="cta-buttons">
+      <a href="https://wa.me/972544274370" target="_blank" class="btn-wa">
+        <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        שלח לאופק הודעה בוואטסאפ
+      </a>
+      <a href="https://fit-for-good.framer.website" target="_blank" class="btn-info">
+        ← פרטים על הליווי האישי
+      </a>
+    </div>
+  </div>
+
+  <div class="footer">© 2025 אופק אוריאל • חטוב לנצח | כל הזכויות שמורות</div>
+</div>
+
+<script>
+  let gender = 'male';
+  let jobType = 'office';
+  let workouts = 3;
+
+  const MONTHS_HE = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+
+  function setGender(g) {
+    gender = g;
+    document.getElementById('btn-male').classList.toggle('active', g === 'male');
+    document.getElementById('btn-female').classList.toggle('active', g === 'female');
+  }
+
+  function setJob(j) {
+    jobType = j;
+    document.getElementById('btn-office').classList.toggle('active', j === 'office');
+    document.getElementById('btn-physical').classList.toggle('active', j === 'physical');
+  }
+
+  function changeWorkouts(d) {
+    workouts = Math.max(0, Math.min(7, workouts + d));
+    document.getElementById('workout-val').textContent = workouts + ' ימים';
+  }
+
+  function updateSteps(val) {
+    document.getElementById('steps-val').textContent = parseInt(val).toLocaleString('he-IL') + ' צעד';
+  }
+
+  function updateGoalSlider() {
+    const w = parseFloat(document.getElementById('weight').value) || 80;
+    const slider = document.getElementById('goal-slider');
+    slider.min = Math.max(30, w - 60);
+    slider.max = Math.min(200, w + 60);
+    if (parseFloat(slider.value) === 75) slider.value = Math.round(w - 10);
+    updateGoalVal(slider.value);
+  }
+
+  function updateGoalVal(val) {
+    const goal = parseFloat(val);
+    const current = parseFloat(document.getElementById('weight').value) || 0;
+    document.getElementById('goal-val').textContent = goal + ' ק"ג';
+
+    if (!current) return;
+    const diff = goal - current;
+    const badge = document.getElementById('diff-badge');
+    const dir = document.getElementById('goal-direction');
+
+    badge.className = 'diff-badge';
+    if (diff < -0.4) {
+      badge.classList.add('diff-lose');
+      badge.textContent = diff.toFixed(1) + ' ק"ג';
+      dir.textContent = 'ירידה';
+    } else if (diff > 0.4) {
+      badge.classList.add('diff-gain');
+      badge.textContent = '+' + diff.toFixed(1) + ' ק"ג';
+      dir.textContent = 'עלייה';
+    } else {
+      badge.classList.add('diff-same');
+      badge.textContent = '0 ק"ג';
+      dir.textContent = 'שמירה';
+    }
+  }
+
+  function getActivityMultiplier(steps, jobType) {
+    let base;
+    if (steps < 3000) base = 1.2;
+    else if (steps < 5000) base = 1.375;
+    else if (steps < 8000) base = 1.55;
+    else if (steps < 12000) base = 1.725;
+    else base = 1.9;
+
+    if (jobType === 'physical') base = Math.min(base + 0.175, 1.9);
+    return base;
+  }
+
+  function addWeeks(date, weeks) {
+    const d = new Date(date);
+    d.setDate(d.getDate() + Math.round(weeks * 7));
+    return d;
+  }
+
+  function formatDate(d) {
+    return MONTHS_HE[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
+  function calculate() {
+    const age = parseFloat(document.getElementById('age').value);
+    const weight = parseFloat(document.getElementById('weight').value);
+    const height = parseFloat(document.getElementById('height').value);
+    const goalWeight = parseFloat(document.getElementById('goal-slider').value);
+    const steps = parseInt(document.getElementById('steps-range').value);
+
+    if (!age || !weight || !height || age < 10 || weight < 30 || height < 100) {
+      alert('אנא מלא את כל השדות בצורה תקינה');
+      return;
+    }
+
+    // BMR - Mifflin-St Jeor
+    let bmr;
+    if (gender === 'male') bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+    else bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+    bmr = Math.round(bmr);
+
+    // TDEE
+    const multiplier = getActivityMultiplier(steps, jobType);
+    const tdee = Math.round(bmr * multiplier);
+
+    const diff = goalWeight - weight;
+    const isLoss = diff < -0.5;
+    const isGain = diff > 0.5;
+    const isSame = !isLoss && !isGain;
+
+    let weeklyRateKg, dailyDelta, targetCal, weeksNeeded, motivText, headline;
+
+    if (isSame) {
+      weeklyRateKg = 0;
+      dailyDelta = 0;
+      targetCal = tdee;
+      weeksNeeded = 0;
+      headline = 'אתה כבר במשקל המטרה! 🎉';
+      motivText = 'עכשיו המשימה היא לשמור — הרגלים נכונים הם המפתח לשמירה לטווח הארוך.';
+    } else if (isLoss) {
+      // 0.5%–1% body weight per week; 1.5% if 4+ workouts
+      const maxPct = workouts >= 4 ? 0.015 : 0.01;
+      const minPct = 0.005;
+      const pct = workouts >= 4 ? maxPct : (workouts >= 2 ? 0.0075 : minPct);
+      weeklyRateKg = parseFloat((weight * pct).toFixed(2));
+      dailyDelta = -Math.round(weeklyRateKg * 7700 / 7);
+      targetCal = tdee + dailyDelta;
+      weeksNeeded = Math.abs(diff) / weeklyRateKg;
+      headline = 'מסלול הירידה שלך 📉';
+      motivText = 'עם הגירעון הנכון והאימונים שלך, הגוף שלך יתחיל להראות שינוי כבר תוך שבועיים. תמשיך!';
+    } else {
+      // Gain: 0.5%–1% body weight per month
+      const monthlyPct = workouts >= 4 ? 0.01 : 0.005;
+      const monthlyKg = weight * monthlyPct;
+      weeklyRateKg = parseFloat((monthlyKg / 4).toFixed(2));
+      dailyDelta = Math.round(weeklyRateKg * 7700 / 7);
+      dailyDelta = Math.min(dailyDelta, 300); // cap at +300
+      targetCal = tdee + dailyDelta;
+      weeksNeeded = (diff / monthlyKg) * 4.33;
+      headline = 'מסלול העלייה שלך 📈';
+      motivText = 'עלייה נכונה היא לאט ובאיכות — שרירים, לא שומן. תאמן קשה ואכול מספיק חלבון!';
+    }
+
+    // Date
+    const today = new Date();
+    const targetDate = addWeeks(today, weeksNeeded);
+    const totalMonths = (weeksNeeded / 4.33).toFixed(1);
+
+    // Display
+    document.getElementById('res-headline').textContent = headline;
+    document.getElementById('res-date').textContent = isSame ? '🎯 כבר שם!' : formatDate(targetDate);
+    document.getElementById('res-weeks').innerHTML = isSame
+      ? 'אתה במשקל המטרה — תשמור על זה!'
+      : `<strong>${Math.round(weeksNeeded)} שבועות</strong> (כ־${totalMonths} חודשים) מהיום`;
+
+    document.getElementById('res-tdee').textContent = tdee.toLocaleString('he-IL');
+    document.getElementById('res-target').textContent = targetCal.toLocaleString('he-IL');
+    document.getElementById('res-weekly').textContent = weeklyRateKg.toFixed(2);
+
+    document.getElementById('plan-bmr').textContent = bmr.toLocaleString('he-IL') + ' קק"ל';
+    const deficitLabel = dailyDelta < 0 ? `${dailyDelta} קק"ל (גירעון)` : dailyDelta === 0 ? 'ללא שינוי' : `+${dailyDelta} קק"ל (עודף)`;
+    document.getElementById('plan-deficit').textContent = deficitLabel;
+    document.getElementById('plan-workouts').textContent = workouts + ' ימי אימון';
+    const totalKcal = Math.abs(diff) * 7700;
+    document.getElementById('plan-total').textContent = totalKcal > 0 ? Math.round(totalKcal).toLocaleString('he-IL') + ' קק"ל' : '—';
+
+    // Milestones
+    const mList = document.getElementById('milestones-list');
+    mList.innerHTML = '';
+    if (!isSame && weeksNeeded > 0) {
+      const points = [0.25, 0.5, 0.75, 1.0];
+      const colors = ['', '', 'gold', 'green'];
+      points.forEach((p, i) => {
+        const w = weeksNeeded * p;
+        const kg = parseFloat((weight + diff * p).toFixed(1));
+        const d = addWeeks(today, w);
+        const dot = document.createElement('div');
+        dot.className = 'milestone';
+        dot.innerHTML = `
+          <div class="milestone-dot ${colors[i]}"></div>
+          <div class="milestone-text">
+            <strong>${formatDate(d)}</strong> — ${kg} ק"ג (${Math.round(p * 100)}% מהדרך)
+          </div>`;
+        mList.appendChild(dot);
+      });
+    } else {
+      document.getElementById('milestones-box').style.display = 'none';
+    }
+
+    // Motivation
+    document.getElementById('motiv-text').textContent = motivText;
+
+    document.getElementById('results').classList.add('show');
+    setTimeout(() => {
+      document.getElementById('cta').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 500);
+  }
+
+  // Init
+  updateGoalSlider();
+</script>
+</body>
+</html>
